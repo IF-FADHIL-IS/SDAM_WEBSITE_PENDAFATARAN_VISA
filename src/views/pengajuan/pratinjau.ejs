@@ -1,0 +1,113 @@
+<%- include('../partials/header', { judul: typeof judul !== 'undefined' ? judul : t('preview.title') }) %>
+
+<section class="card-frame wide">
+  <h1 class="screen-title"><%= t('preview.title') %></h1>
+  <p class="screen-sub"><%= t('preview.sub') %></p>
+
+  <ol class="wizard-steps" aria-label="<%= t('nav.aria') %>">
+    <li class="wizard-step done"><%= t('wizard.step1') %></li>
+    <li class="wizard-step done"><%= t('wizard.step2') %></li>
+    <li class="wizard-step active"><%= t('wizard.step3') %></li>
+    <li class="wizard-step"><%= t('wizard.step4') %></li>
+  </ol>
+
+  <%- include('../partials/flash', { pesan: typeof pesan !== 'undefined' ? pesan : null, sukses: typeof sukses !== 'undefined' ? sukses : false }) %>
+
+  <div class="section-block" style="margin-top: 0; border-top: none; padding-top: 0;">
+    <h2 class="section-heading"><%= t('preview.sectionData') %></h2>
+    <div class="kv-grid">
+      <div class="kv-label"><%= t('detail.appNumber') %></div>
+      <div class="kv-value"><strong><%= detail.permohonan.nomorPermohonan %></strong></div>
+
+      <div class="kv-label"><%= t('detail.visaType') %></div>
+      <div class="kv-value"><%= tVisa(detail.permohonan.kodeJenis, detail.permohonan.namaJenis) %> (<%= detail.permohonan.kodeJenis %>)</div>
+
+      <div class="kv-label"><%= t('table.fee') %></div>
+      <div class="kv-value"><strong>Rp <%= detail.permohonan.biaya.toLocaleString('id-ID') %></strong></div>
+
+      <div class="kv-label"><%= t('detail.passportFullName') %></div>
+      <div class="kv-value"><%= detail.permohonan.namaSesuaiPaspor %></div>
+
+      <div class="kv-label"><%= t('detail.passportNo') %></div>
+      <div class="kv-value"><%= detail.permohonan.noPaspor %></div>
+
+      <div class="kv-label"><%= t('detail.nationality') %></div>
+      <div class="kv-value"><%= tCountry(detail.permohonan.kewarganegaraan) %></div>
+
+      <div class="kv-label"><%= t('detail.birthDate') %></div>
+      <div class="kv-value"><%= detail.permohonan.tglLahir %></div>
+
+      <div class="kv-label"><%= t('detail.passportExpiry') %></div>
+      <div class="kv-value"><%= detail.permohonan.tglBerlakuPaspor %></div>
+
+      <div class="kv-label"><%= t('detail.arrivalDate') %></div>
+      <div class="kv-value"><%= detail.permohonan.tglKedatangan %></div>
+
+      <div class="kv-label"><%= t('detail.purpose') %></div>
+      <div class="kv-value"><%= detail.permohonan.tujuan %></div>
+
+      <div class="kv-label"><%= t('detail.stayAddress') %></div>
+      <div class="kv-value"><%= detail.permohonan.alamatTinggal %></div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <h2 class="section-heading"><%= t('preview.sectionDocs') %></h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th><%= t('detail.reqCol') %></th>
+            <th><%= t('detail.fileCol') %></th>
+            <th><%= t('table.status') %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% for (const item of detail.checklistDokumen) { %>
+            <tr>
+              <td><%= tDoc(item.syarat.kodeDokumen, item.syarat.namaDokumen) %> <%= item.syarat.wajib ? '(' + t('visa.mandatory') + ')' : '' %></td>
+              <td>
+                <% if (item.berkas) { %>
+                  <a href="/berkas/<%= item.berkas.idBerkas %>" target="_blank" rel="noopener"><%= item.berkas.namaFile %></a>
+                <% } else { %>
+                  <em><%= t('detail.emptyFile') %></em>
+                <% } %>
+              </td>
+              <td>
+                <% if (item.berkas) { %>
+                  <span class="badge-status <%= badgeClass(item.berkas.statusBerkas) %>"><%= tStatus(item.berkas.statusBerkas) %></span>
+                <% } else { %>
+                  <span class="badge-status badge-ditolak"><%= t('detail.incompleteBadge') %></span>
+                <% } %>
+              </td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <%
+    const adaBerkasTidakSesuai = detail.permohonan.status === 'Perlu Perbaikan' &&
+      detail.checklistDokumen.some(c => c.syarat.wajib && c.berkas && c.berkas.statusBerkas === 'Tidak Sesuai');
+    const siapKirim = detail.semuaSyaratWajibTerunggah && !adaBerkasTidakSesuai;
+  %>
+
+  <% if (!siapKirim) { %>
+    <div class="alert alert-error" style="margin-top: 16px;" role="alert">
+      <%= t('preview.incompleteWarn') %>
+    </div>
+  <% } %>
+
+  <div class="actions" style="margin-top: 18px;">
+    <form action="/pengajuan/<%= detail.permohonan.idPermohonan %>/kirim" method="POST" style="margin: 0;">
+      <button class="btn-primary" type="submit" <%= siapKirim ? '' : 'disabled' %>>
+        <%= detail.permohonan.status === 'Perlu Perbaikan' ? t('preview.resubmit') : t('preview.confirmSubmit') %>
+      </button>
+    </form>
+    <a class="btn-secondary" href="/pengajuan/<%= detail.permohonan.idPermohonan %>/berkas"><%= t('preview.backToUpload') %></a>
+    <a class="btn-secondary" href="/pengajuan/<%= detail.permohonan.idPermohonan %>/edit"><%= t('preview.editData') %></a>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

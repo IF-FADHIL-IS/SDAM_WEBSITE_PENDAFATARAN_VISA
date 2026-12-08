@@ -1,0 +1,80 @@
+<%- include('../partials/header', { judul: typeof judul !== 'undefined' ? judul : t('verify.title') }) %>
+
+<section class="card-frame wide">
+  <h1 class="screen-title"><%= t('verify.title') %></h1>
+  <p class="screen-sub"><%= t('verify.sub') %></p>
+
+  <form action="/verifikasi-evisa" method="GET" style="margin-bottom: 18px;">
+    <div class="grid-2">
+      <div class="field" style="margin-bottom: 0;">
+        <label for="kode"><%= t('verify.inputLabel') %></label>
+        <input
+          class="input-control"
+          type="text"
+          id="kode"
+          name="kode"
+          value="<%= typeof kodeInput !== 'undefined' ? kodeInput : '' %>"
+          placeholder="<%= t('verify.inputPlaceholder') %>"
+          required
+        />
+      </div>
+      <div class="actions" style="align-items: flex-end;">
+        <button class="btn-primary" type="submit"><%= t('verify.submitBtn') %></button>
+      </div>
+    </div>
+  </form>
+
+  <% if (hasil) { %>
+    <% if (hasil.valid) { %>
+      <div class="alert alert-success" role="status">
+        <%= t('verify.validBanner') %>
+      </div>
+
+      <div class="evisa-layout">
+        <div class="kv-grid" style="margin-top: 0;">
+          <div class="kv-label"><%= t('evisa.number') %></div>
+          <div class="kv-value"><strong><%= hasil.data.nomorVisa %></strong></div>
+
+          <div class="kv-label"><%= t('detail.appNumber') %></div>
+          <div class="kv-value"><%= hasil.data.nomorPermohonan %></div>
+
+          <div class="kv-label"><%= t('detail.visaType') %></div>
+          <div class="kv-value"><%= tVisa(hasil.data.kodeJenis, hasil.data.namaJenis) %> (<%= hasil.data.kodeJenis %>)</div>
+
+          <div class="kv-label"><%= t('evisa.holderName') %></div>
+          <div class="kv-value"><strong><%= hasil.data.namaSesuaiPaspor %></strong></div>
+
+          <div class="kv-label"><%= t('detail.passportNo') %></div>
+          <div class="kv-value"><%= hasil.data.noPaspor %></div>
+
+          <div class="kv-label"><%= t('detail.nationality') %></div>
+          <div class="kv-value"><%= tCountry(hasil.data.kewarganegaraan) %></div>
+
+          <div class="kv-label"><%= t('evisa.issueDate') %></div>
+          <div class="kv-value"><%= hasil.data.tglTerbit.slice(0, 10) %></div>
+
+          <div class="kv-label"><%= t('evisa.validUntil') %></div>
+          <div class="kv-value"><strong><%= hasil.data.masaBerlaku.slice(0, 10) %></strong></div>
+
+          <div class="kv-label"><%= t('verify.officialNoteLabel') %></div>
+          <div class="kv-value"><strong><%= t('verify.officialNoteValue') %></strong></div>
+        </div>
+
+        <aside class="evisa-qr-box">
+          <%- hasil.qrSvg %>
+          <span class="doc-meta"><code><%= hasil.data.kodeQr %></code></span>
+        </aside>
+      </div>
+    <% } else { %>
+      <div class="alert alert-error" role="alert">
+        <%= t('verify.notFoundBanner', { code: hasil.kodeDicari }) %>
+      </div>
+    <% } %>
+  <% } else { %>
+    <div class="empty-state">
+      <%= t('verify.emptyHint') %>
+    </div>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>

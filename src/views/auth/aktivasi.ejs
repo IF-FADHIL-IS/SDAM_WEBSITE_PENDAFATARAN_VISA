@@ -1,0 +1,17 @@
+<%- include('../partials/header', { judul: typeof judul !== 'undefined' ? judul : t('title.activation') }) %>
+
+<section class="card-frame narrow">
+  <h1 class="screen-title"><%= t('auth.actTitle') %></h1>
+  <p class="screen-sub"><%= t('auth.actSub') %></p>
+
+  <%- include('../partials/flash', { pesan, sukses }) %>
+
+  <div class="actions">
+    <a class="btn-primary" href="/login"><%= t('auth.actGoLogin') %></a>
+    <% if (!sukses && !(typeof sudahDigunakan !== 'undefined' && sudahDigunakan)) { %>
+      <a class="btn-secondary" href="/simulasi-kotak-pesan"><%= t('auth.actOpenInbox') %></a>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>O-5 Daftar Antrean dan Data Pengajuan (Petugas) — Desain Visual SDAM VISA</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { margin: 0; background: #eef2f6; color: #1e293b; padding: 24px; }
+    .wireframe-frame { max-width: 820px; margin: 0 auto; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08); }
+    .topbar { background: #1e3a5f; color: #ffffff; padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; }
+    .topbar h1 { margin: 0; font-size: 15px; font-weight: 600; }
+    .badge-proto { background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
+    .content { padding: 22px; }
+    .screen-title { margin: 0 0 4px; font-size: 18px; color: #0f172a; }
+    .screen-sub { margin: 0 0 16px; font-size: 12px; color: #64748b; font-style: italic; }
+    .filter-bar { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .field label { display: block; font-size: 11px; font-weight: 600; margin-bottom: 4px; color: #334155; }
+    .input-box { width: 100%; padding: 8px 10px; border: 1px solid #94a3b8; border-radius: 4px; background: #f8fafc; font-size: 12px; color: #64748b; }
+    .actions { display: flex; gap: 10px; margin-bottom: 16px; }
+    .btn-primary { background: #1e3a5f; color: #fff; border: none; padding: 8px 16px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+    .btn-secondary { background: #fff; color: #1e3a5f; border: 1px solid #1e3a5f; padding: 8px 16px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 12px; }
+    th { background: #1e3a5f; color: #fff; text-align: left; padding: 9px 10px; }
+    td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; }
+    .pill { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; display: inline-block; }
+    .p-wait { background: #fef3c7; color: #92400e; }
+    .p-fix { background: #ffedd5; color: #9a3412; }
+    .p-ok { background: #dcfce7; color: #166534; }
+    .p-no { background: #fee2e2; color: #991b1b; }
+    .btn-sm { background: #1e3a5f; color: #fff; border: none; padding: 4px 10px; border-radius: 3px; font-size: 11px; font-weight: 600; }
+    .pager { font-size: 11px; color: #64748b; margin-bottom: 12px; }
+    .note { padding: 9px 12px; background: #f1f5f9; border-left: 3px solid #1e3a5f; font-size: 11px; color: #475569; }
+    .nav-back { max-width: 820px; margin: 0 auto 12px; font-size: 12px; }
+    .nav-back a { color: #1e3a5f; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="nav-back"><a href="index.html">&larr; Kembali ke Daftar Desain Visual</a></div>
+  <div class="wireframe-frame">
+    <div class="topbar">
+      <h1>Sistem Pengajuan dan Verifikasi Visa Indonesia</h1>
+      <span class="badge-proto">PROTOTIPE DESAIN (O-5)</span>
+    </div>
+    <div class="content">
+      <h2 class="screen-title">Daftar Antrean dan Data Pengajuan (Petugas)</h2>
+      <p class="screen-sub">Modul 3.0 Verifikasi Permohonan | UC-3.1 Verifikasi Berkas Permohonan (HalamanDataPengajuan / KontrolData) | Aktor: Petugas | Media: Layar</p>
+
+      <div class="filter-bar">
+        <div class="field">
+          <label>Cari Nama / Nomor Permohonan / Paspor</label>
+          <div class="input-box">Ketik kata kunci...</div>
+        </div>
+        <div class="field">
+          <label>Filter Status</label>
+          <div class="input-box">Default: Menunggu Verifikasi &#9662;</div>
+        </div>
+        <div class="field">
+          <label>Filter Jenis Visa</label>
+          <div class="input-box">Semua Jenis Visa (4 simulasi) &#9662;</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" type="button">Cari / Terapkan Filter</button>
+        <button class="btn-secondary" type="button">Buka Laporan Rekapitulasi (O-6)</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>No. Permohonan</th>
+            <th>Nama Pemohon</th>
+            <th>Jenis Visa (Simulasi)</th>
+            <th>Tgl Bayar</th>
+            <th>Status</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>VSA-2026-000123</td>
+            <td>John Michael Smith</td>
+            <td>Visa Kunjungan Bisnis</td>
+            <td>12/12/2026</td>
+            <td><span class="pill p-wait">Menunggu Verifikasi</span></td>
+            <td><button class="btn-sm" type="button">Periksa Berkas (I-6)</button></td>
+          </tr>
+          <tr>
+            <td>VSA-2026-000124</td>
+            <td>Li Wei</td>
+            <td>Visa Tinggal Terbatas Kerja</td>
+            <td>12/12/2026</td>
+            <td><span class="pill p-fix">Perlu Perbaikan</span></td>
+            <td><button class="btn-sm" type="button" style="background:#64748b;">Lihat Riwayat</button></td>
+          </tr>
+          <tr>
+            <td>VSA-2026-000125</td>
+            <td>Sara Ahmed</td>
+            <td>Visa Tinggal Terbatas Studi</td>
+            <td>11/12/2026</td>
+            <td><span class="pill p-ok">Disetujui</span></td>
+            <td><button class="btn-sm" type="button" style="background:#64748b;">Detail</button></td>
+          </tr>
+          <tr>
+            <td>VSA-2026-000126</td>
+            <td>Tom Brown</td>
+            <td>Visa Kunjungan Wisata/Sosial Budaya</td>
+            <td>10/12/2026</td>
+            <td><span class="pill p-no">Ditolak</span></td>
+            <td><button class="btn-sm" type="button" style="background:#64748b;">Detail</button></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="pager">Halaman 1 dari 3 | Menampilkan 4 dari 24 data simulasi</div>
+
+      <div class="note">
+        <strong>Penyelarasan (P-01 &amp; P-06):</strong> Antrean aktif verifikasi hanya menampilkan permohonan yang sudah membayar simulasi (status awal filter default: <em>Menunggu Verifikasi</em>). Status <em>Menunggu Pembayaran</em> dan <em>Draf</em> tidak masuk ke antrean kerja verifikasi Petugas.
+      </div>
+    </div>
+  </div>
+</body>
+</html>

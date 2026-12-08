@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I-2 Form Login Autentikasi — Desain Visual SDAM VISA</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { margin: 0; background: #eef2f6; color: #1e293b; padding: 24px; }
+    .wireframe-frame { max-width: 540px; margin: 0 auto; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08); }
+    .topbar { background: #1e3a5f; color: #ffffff; padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; }
+    .topbar h1 { margin: 0; font-size: 15px; font-weight: 600; }
+    .badge-proto { background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
+    .content { padding: 22px; }
+    .screen-title { margin: 0 0 4px; font-size: 18px; color: #0f172a; }
+    .screen-sub { margin: 0 0 18px; font-size: 12px; color: #64748b; font-style: italic; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px; color: #334155; }
+    .req { color: #dc2626; }
+    .input-box { width: 100%; padding: 9px 11px; border: 1px solid #94a3b8; border-radius: 4px; background: #f8fafc; font-size: 12px; color: #64748b; }
+    .links { font-size: 11px; color: #475569; margin: 6px 0 16px; }
+    .btn-primary { background: #1e3a5f; color: #fff; border: none; padding: 9px 22px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+    .note { margin-top: 16px; padding: 10px 12px; background: #f1f5f9; border-left: 3px solid #1e3a5f; font-size: 11px; color: #475569; line-height: 1.5; }
+    .nav-back { max-width: 540px; margin: 0 auto 12px; font-size: 12px; }
+    .nav-back a { color: #1e3a5f; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="nav-back"><a href="index.html">&larr; Kembali ke Daftar Desain Visual</a></div>
+  <div class="wireframe-frame">
+    <div class="topbar">
+      <h1>Sistem Pengajuan dan Verifikasi Visa Indonesia</h1>
+      <span class="badge-proto">PROTOTIPE DESAIN (I-2)</span>
+    </div>
+    <div class="content">
+      <h2 class="screen-title">Form Login Autentikasi</h2>
+      <p class="screen-sub">Modul 1.0 Pengelolaan Akun | UC-1.2 Login Autentikasi | Aktor: Pemohon &amp; Petugas</p>
+
+      <div class="field">
+        <label>Email Terdaftar <span class="req">*</span></label>
+        <div class="input-box">nama@email.com (maks. 100 karakter, harus aktif)</div>
+      </div>
+
+      <div class="field">
+        <label>Kata Sandi <span class="req">*</span></label>
+        <div class="input-box">&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226; (8–50 karakter)</div>
+      </div>
+
+      <div class="links">
+        Belum punya akun Pemohon? <strong>Daftar Akun (UC-1.1)</strong>
+      </div>
+
+      <button class="btn-primary" type="button">Masuk</button>
+
+      <div class="note">
+        <strong>Aturan &amp; Penyelarasan (P-07):</strong><br />
+        1. Salah kata sandi 3 kali berturut-turut akan mengunci akun selama 15 menit (UC-1.2 alt 4b).<br />
+        2. Akun belum diaktifkan akan ditolak masuk sampai tautan aktivasi simulasi dibuka.<br />
+        3. Sesuai keputusan P-07(a), prototipe tidak menggunakan kolom 2FA Petugas; akun Petugas tersedia sebagai <em>seeded account</em> awal.
+      </div>
+    </div>
+  </div>
+</body>
+</html>

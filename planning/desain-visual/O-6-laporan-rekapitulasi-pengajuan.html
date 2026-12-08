@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>O-6 Laporan Rekapitulasi Pengajuan — Desain Visual SDAM VISA</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { margin: 0; background: #eef2f6; color: #1e293b; padding: 24px; }
+    .wireframe-frame { max-width: 780px; margin: 0 auto; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08); }
+    .topbar { background: #1e3a5f; color: #ffffff; padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; }
+    .topbar h1 { margin: 0; font-size: 15px; font-weight: 600; }
+    .badge-proto { background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
+    .content { padding: 22px; }
+    .screen-title { margin: 0 0 4px; font-size: 18px; color: #0f172a; }
+    .screen-sub { margin: 0 0 14px; font-size: 12px; color: #64748b; font-style: italic; }
+    .sim-banner { background: #fffbeb; border: 1px solid #fcd34d; color: #78350f; padding: 9px 12px; border-radius: 4px; font-size: 11px; margin-bottom: 14px; }
+    .meta { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 12px; }
+    .meta td { padding: 4px 6px; }
+    .meta td:first-child { width: 150px; color: #64748b; font-weight: 600; }
+    table.rekap { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 14px; }
+    table.rekap th { background: #1e3a5f; color: #fff; text-align: left; padding: 9px 8px; }
+    table.rekap td { padding: 8px; border-bottom: 1px solid #e2e8f0; }
+    table.rekap tr.total-row td { background: #f8fafc; font-weight: 700; border-top: 2px solid #94a3b8; }
+    .total-fee { font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 16px; }
+    .actions { display: flex; gap: 10px; }
+    .btn-primary { background: #1e3a5f; color: #fff; border: none; padding: 9px 16px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+    .btn-secondary { background: #fff; color: #1e3a5f; border: 1px solid #1e3a5f; padding: 9px 16px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+    .nav-back { max-width: 780px; margin: 0 auto 12px; font-size: 12px; }
+    .nav-back a { color: #1e3a5f; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="nav-back"><a href="index.html">&larr; Kembali ke Daftar Desain Visual</a></div>
+  <div class="wireframe-frame">
+    <div class="topbar">
+      <h1>Sistem Pengajuan dan Verifikasi Visa Indonesia</h1>
+      <span class="badge-proto">PROTOTIPE DESAIN (O-6)</span>
+    </div>
+    <div class="content">
+      <h2 class="screen-title">Laporan Rekapitulasi Pengajuan Visa (Simulasi)</h2>
+      <p class="screen-sub">Modul 3.0 Verifikasi Permohonan | Pendukung UC-3.1 (KontrolData) | Aktor: Petugas | Media: Layar, PDF &amp; CSV/Excel Sederhana (Simulasi)</p>
+
+      <div class="sim-banner">
+        <strong>Data Simulasi Prototipe:</strong> Angka jumlah pengajuan dan total nominal biaya visa pada laporan ini berasal dari data simulasi prototipe, bukan statistik maupun penerimaan negara resmi Imigrasi.
+      </div>
+
+      <table class="meta">
+        <tr><td>Periode Laporan</td><td>: 1 &ndash; 31 Desember 2026 (Contoh)</td></tr>
+        <tr><td>Dicetak Oleh</td><td>: Petugas Imigrasi (Seeded Account)</td></tr>
+        <tr><td>Tanggal Cetak</td><td>: 1 Januari 2027</td></tr>
+      </table>
+
+      <table class="rekap">
+        <thead>
+          <tr>
+            <th>Jenis Visa (4 Jenis Simulasi)</th>
+            <th>Menunggu Bayar</th>
+            <th>Menunggu Verifikasi</th>
+            <th>Perlu Perbaikan</th>
+            <th>Disetujui</th>
+            <th>Ditolak</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Visa Kunjungan Wisata/Sosial Budaya</td>
+            <td>2</td><td>4</td><td>1</td><td>12</td><td>1</td><td>20</td>
+          </tr>
+          <tr>
+            <td>Visa Kunjungan Bisnis</td>
+            <td>1</td><td>3</td><td>2</td><td>8</td><td>1</td><td>15</td>
+          </tr>
+          <tr>
+            <td>Visa Tinggal Terbatas untuk Kerja</td>
+            <td>1</td><td>2</td><td>1</td><td>5</td><td>1</td><td>10</td>
+          </tr>
+          <tr>
+            <td>Visa Tinggal Terbatas untuk Studi</td>
+            <td>0</td><td>2</td><td>1</td><td>4</td><td>0</td><td>7</td>
+          </tr>
+          <tr class="total-row">
+            <td>Total Keseluruhan</td>
+            <td>4</td><td>11</td><td>5</td><td>29</td><td>3</td><td>52</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="total-fee">
+        Total Akumulasi Pembayaran Simulasi Periode Ini (Lunas Simulasi): Rp 54.500.000
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" type="button">Unduh PDF Rekapitulasi</button>
+        <button class="btn-secondary" type="button">Unduh CSV / Excel Sederhana</button>
+        <button class="btn-secondary" type="button">Kembali ke Antrean (O-5)</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

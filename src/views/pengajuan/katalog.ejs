@@ -1,0 +1,38 @@
+<%- include('../partials/header', { judul: typeof judul !== 'undefined' ? judul : t('title.catalog') }) %>
+
+<section class="card-frame wide">
+  <h1 class="screen-title"><%= t('visa.catalogTitle') %></h1>
+  <p class="screen-sub"><%= t('visa.catalogSub') %></p>
+
+
+  <% if (!daftarVisa || daftarVisa.length === 0) { %>
+    <div class="empty-state">
+      <%= t('visa.emptyCatalog') %>
+    </div>
+  <% } else { %>
+    <div class="visa-catalog-grid">
+      <% for (const visa of daftarVisa) { %>
+        <article class="visa-card">
+          <div>
+            <span class="visa-card-code"><%= visa.kodeJenis %></span>
+            <h2 class="visa-card-title"><%= tVisa(visa.kodeJenis, visa.namaJenis) %></h2>
+            <p class="visa-meta">
+              <%= t('visa.feeLabel') %> <strong>Rp <%= visa.biaya.toLocaleString('id-ID') %></strong><br />
+              <%= t('visa.validityLabel') %> <strong><%= t('visa.days', { days: visa.masaBerlaku }) %></strong><br />
+              <%= t('visa.requiredDocsCount', { count: visa.persyaratan.filter(s => s.wajib).length }) %>
+            </p>
+            <% if (visa.negaraDikecualikan && visa.negaraDikecualikan.length > 0) { %>
+              <p class="doc-meta"><%= t('visa.excludedCountries') %> <%= visa.negaraDikecualikan.map(c => tCountry(c)).join(', ') %></p>
+            <% } %>
+          </div>
+          <div class="actions">
+            <a class="btn-secondary" href="/visa/<%= visa.kodeJenis %>"><%= t('visa.viewReqBtn') %></a>
+            <a class="btn-primary" href="/pengajuan/baru?kode=<%= visa.kodeJenis %>"><%= t('visa.applyThisBtn') %></a>
+          </div>
+        </article>
+      <% } %>
+    </div>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>

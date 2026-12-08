@@ -1,0 +1,140 @@
+<%- include('../partials/header', { judul: typeof judul !== 'undefined' ? judul : t('title.register') }) %>
+
+<section class="card-frame">
+  <h1 class="screen-title"><%= t('auth.regTitle') %></h1>
+  <p class="screen-sub"><%= t('auth.regSub') %></p>
+
+  <%- include('../partials/flash', { pesan: typeof pesan !== 'undefined' ? pesan : null, sukses: typeof sukses !== 'undefined' ? sukses : false }) %>
+
+  <form action="/registrasi" method="POST">
+    <div class="field">
+      <label for="nama"><%= t('auth.fullName') %> <span class="req">*</span></label>
+      <input
+        class="input-control"
+        type="text"
+        id="nama"
+        name="nama"
+        maxlength="100"
+        placeholder="<%= t('auth.fullNamePlaceholder') %>"
+        value="<%= nilaiForm ? nilaiForm.nama : '' %>"
+        autocomplete="name"
+        required
+      />
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="no_paspor"><%= t('auth.passportNo') %> <span class="req">*</span></label>
+        <input
+          class="input-control"
+          type="text"
+          id="no_paspor"
+          name="no_paspor"
+          minlength="6"
+          maxlength="9"
+          placeholder="<%= t('auth.passportPlaceholder') %>"
+          value="<%= nilaiForm ? nilaiForm.no_paspor : '' %>"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="tgl_lahir"><%= t('auth.birthDate') %> <span class="req">*</span></label>
+        <input
+          class="input-control"
+          type="date"
+          id="tgl_lahir"
+          name="tgl_lahir"
+          value="<%= nilaiForm ? nilaiForm.tgl_lahir : '' %>"
+          required
+        />
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="kewarganegaraan"><%= t('auth.nationality') %> <span class="req">*</span></label>
+        <select class="input-control" id="kewarganegaraan" name="kewarganegaraan" required>
+          <option value=""><%= t('auth.selectCountry') %></option>
+          <% for (const negara of daftarNegara) { %>
+            <option
+              value="<%= negara %>"
+              <%= (nilaiForm && nilaiForm.kewarganegaraan === negara) ? 'selected' : '' %>
+            >
+              <%= tCountry(negara) %>
+            </option>
+          <% } %>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="email"><%= t('auth.activeEmail') %> <span class="req">*</span></label>
+        <input
+          class="input-control"
+          type="email"
+          id="email"
+          name="email"
+          maxlength="100"
+          placeholder="<%= t('auth.emailPlaceholder') %>"
+          value="<%= nilaiForm ? nilaiForm.email : '' %>"
+          autocomplete="email"
+          required
+        />
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="kata_sandi"><%= t('auth.passwordLabel') %> <span class="req">*</span></label>
+        <input
+          class="input-control"
+          type="password"
+          id="kata_sandi"
+          name="kata_sandi"
+          minlength="8"
+          maxlength="50"
+          placeholder="<%= t('auth.passwordRulePlaceholder') %>"
+          autocomplete="new-password"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="konfirmasi_kata_sandi"><%= t('auth.confirmPassword') %> <span class="req">*</span></label>
+        <input
+          class="input-control"
+          type="password"
+          id="konfirmasi_kata_sandi"
+          name="konfirmasi_kata_sandi"
+          minlength="8"
+          maxlength="50"
+          placeholder="<%= t('auth.confirmPasswordPlaceholder') %>"
+          autocomplete="new-password"
+          required
+        />
+      </div>
+    </div>
+
+    <label class="check-row" for="persetujuan">
+      <input
+        type="checkbox"
+        id="persetujuan"
+        name="persetujuan"
+        <%= (nilaiForm && nilaiForm.persetujuan) ? 'checked' : '' %>
+        required
+      />
+      <span><%= t('auth.agreeTerms') %> <span class="req">*</span></span>
+    </label>
+
+    <div class="actions">
+      <button class="btn-primary" type="submit"><%= t('auth.regSubmit') %></button>
+      <a class="btn-secondary" href="/login"><%= t('auth.cancel') %></a>
+    </div>
+  </form>
+
+  <div class="note-box">
+    <strong><%= t('auth.regNoteTitle') %></strong> <%= t('auth.regNoteBody') %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

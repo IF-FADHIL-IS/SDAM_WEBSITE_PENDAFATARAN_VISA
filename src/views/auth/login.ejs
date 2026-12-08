@@ -1,0 +1,57 @@
+<%- include('../partials/header', { judul: typeof judul !== 'undefined' ? judul : t('title.login') }) %>
+
+<section class="card-frame narrow">
+  <h1 class="screen-title"><%= t('auth.loginTitle') %></h1>
+  <p class="screen-sub"><%= t('auth.loginSub') %></p>
+
+  <%- include('../partials/flash', { pesan: typeof pesan !== 'undefined' ? pesan : null, sukses: typeof sukses !== 'undefined' ? sukses : false }) %>
+
+  <form action="/login" method="POST">
+    <div class="field">
+      <label for="email"><%= t('auth.emailLabel') %> <span class="req">*</span></label>
+      <input
+        class="input-control"
+        type="email"
+        id="email"
+        name="email"
+        maxlength="100"
+        placeholder="<%= t('auth.emailPlaceholder') %>"
+        value="<%= typeof emailTerakhir !== 'undefined' ? emailTerakhir : '' %>"
+        autocomplete="email"
+        required
+      />
+    </div>
+
+    <div class="field">
+      <label for="kata_sandi"><%= t('auth.passwordLabel') %> <span class="req">*</span></label>
+      <input
+        class="input-control"
+        type="password"
+        id="kata_sandi"
+        name="kata_sandi"
+        maxlength="50"
+        placeholder="<%= t('auth.passwordPlaceholder') %>"
+        autocomplete="current-password"
+        required
+      />
+    </div>
+
+    <div class="helper-links">
+      <%= t('auth.noAccount') %>
+      <a href="/registrasi"><%= t('auth.registerLink') %></a>
+    </div>
+
+    <div class="actions">
+      <button class="btn-primary" type="submit"><%= t('auth.loginSubmit') %></button>
+    </div>
+  </form>
+
+  <div class="note-box">
+    <strong><%= t('auth.loginInfoTitle') %></strong><br />
+    <%= t('auth.loginInfo1') %><br />
+    <%= t('auth.loginInfo2') %><br />
+    <%= t('auth.loginInfo3') %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

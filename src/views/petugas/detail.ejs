@@ -1,0 +1,198 @@
+<%- include('../partials/header', { judul: typeof judul !== 'undefined' ? judul : t('officer.reviewTitle') }) %>
+
+<section class="card-frame extra-wide" data-officer-review data-msg-doc-net-error="<%= t('officer.docNetError') %>">
+  <h1 class="screen-title"><%= t('officer.reviewTitle') %> <%= detail.permohonan.nomorPermohonan %></h1>
+  <p class="screen-sub">
+    <%= t('table.status') %>: <span class="badge-status <%= badgeClass(detail.permohonan.status) %>" data-app-status-badge><%= tStatus(detail.permohonan.status) %></span>
+    | <%= t('table.applicantName') %>: <strong><%= detail.permohonan.namaSesuaiPaspor %></strong> (<%= detail.permohonan.emailPemohon %>)
+  </p>
+
+  <%- include('../partials/flash', { pesan: typeof pesan !== 'undefined' ? pesan : null, sukses: typeof sukses !== 'undefined' ? sukses : false }) %>
+  <div class="alert" data-officer-feedback hidden></div>
+
+  <div class="actions" style="margin-bottom: 14px;">
+    <a class="btn-secondary" href="/petugas/antrean"><%= t('officer.backToQueue') %></a>
+    <span data-download-pdf-wrap <%= detail.visa ? '' : 'hidden' %>>
+      <a class="btn-primary" href="/evisa/<%= detail.permohonan.idPermohonan %>/pdf"><%= t('officer.downloadPdf') %></a>
+    </span>
+  </div>
+
+  <div class="section-block">
+    <h2 class="section-heading"><%= t('detail.applicantSection') %></h2>
+    <div class="kv-grid">
+      <div class="kv-label"><%= t('detail.appNumber') %></div>
+      <div class="kv-value"><strong><%= detail.permohonan.nomorPermohonan %></strong></div>
+
+      <div class="kv-label"><%= t('detail.visaType') %></div>
+      <div class="kv-value"><%= tVisa(detail.permohonan.kodeJenis, detail.permohonan.namaJenis) %> (<%= detail.permohonan.kodeJenis %>)</div>
+
+      <div class="kv-label"><%= t('detail.passportFullName') %></div>
+      <div class="kv-value"><%= detail.permohonan.namaSesuaiPaspor %></div>
+
+      <div class="kv-label"><%= t('detail.passportNo') %></div>
+      <div class="kv-value"><%= detail.permohonan.noPaspor %></div>
+
+      <div class="kv-label"><%= t('detail.nationality') %></div>
+      <div class="kv-value"><%= tCountry(detail.permohonan.kewarganegaraan) %></div>
+
+      <div class="kv-label"><%= t('detail.birthDate') %></div>
+      <div class="kv-value"><%= detail.permohonan.tglLahir %></div>
+
+      <div class="kv-label"><%= t('detail.passportExpiry') %></div>
+      <div class="kv-value"><%= detail.permohonan.tglBerlakuPaspor %></div>
+
+      <div class="kv-label"><%= t('detail.arrivalDate') %></div>
+      <div class="kv-value"><%= detail.permohonan.tglKedatangan %></div>
+
+      <div class="kv-label"><%= t('detail.purpose') %></div>
+      <div class="kv-value"><%= detail.permohonan.tujuan %></div>
+
+      <div class="kv-label"><%= t('detail.stayAddress') %></div>
+      <div class="kv-value"><%= detail.permohonan.alamatTinggal %></div>
+
+      <div class="kv-label"><%= t('detail.paymentStatus') %></div>
+      <div class="kv-value">
+        <% if (detail.pembayaran) { %>
+          <span class="badge-status <%= badgeClass(detail.pembayaran.statusBayar) %>"><%= tStatus(detail.pembayaran.statusBayar) %></span>
+          (<%= tPayMethod(detail.pembayaran.metode) %> | <%= detail.pembayaran.nomorBukti %>)
+        <% } else { %>
+          <span class="badge-status badge-menunggu-bayar"><%= t('detail.noPaymentYet') %></span>
+        <% } %>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <h2 class="section-heading"><%= t('officer.docsCheckTitle') %></h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th><%= t('detail.reqCol') %></th>
+            <th><%= t('detail.fileCol') %></th>
+            <th><%= t('table.status') %></th>
+            <th><%= t('officer.colAction') %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% for (const item of detail.checklistDokumen) { %>
+            <tr>
+              <td><strong><%= tDoc(item.syarat.kodeDokumen, item.syarat.namaDokumen) %></strong></td>
+              <td>
+                <% if (item.berkas) { %>
+                  <a href="/berkas/<%= item.berkas.idBerkas %>" target="_blank" rel="noopener"><%= item.berkas.namaFile %></a>
+                  <br /><span class="doc-meta"><%= Math.max(1, Math.round(item.berkas.ukuran / 1024)) %> KB | <%= item.berkas.mimeType %></span>
+                <% } else { %>
+                  <em><%= t('detail.emptyFile') %></em>
+                <% } %>
+              </td>
+              <td>
+                <% if (item.berkas) { %>
+                  <span class="badge-status <%= badgeClass(item.berkas.statusBerkas) %>" data-officer-doc-badge><%= tStatus(item.berkas.statusBerkas) %></span>
+                <% } else { %>
+                  <span class="badge-status badge-draf"><%= t('detail.emptyBadge') %></span>
+                <% } %>
+              </td>
+              <td>
+                <% if (item.berkas && detail.permohonan.status === 'Menunggu Verifikasi') { %>
+                  <div class="actions">
+                    <form action="/petugas/permohonan/<%= detail.permohonan.idPermohonan %>/berkas/<%= item.berkas.idBerkas %>" method="POST" style="margin: 0;" data-officer-doc-form>
+                      <input type="hidden" name="status_berkas" value="Sesuai" />
+                      <button class="btn-secondary" type="submit"><%= t('officer.markValid') %></button>
+                    </form>
+                    <form action="/petugas/permohonan/<%= detail.permohonan.idPermohonan %>/berkas/<%= item.berkas.idBerkas %>" method="POST" style="margin: 0;" data-officer-doc-form>
+                      <input type="hidden" name="status_berkas" value="Tidak Sesuai" />
+                      <button class="btn-warning" type="submit"><%= t('officer.markInvalid') %></button>
+                    </form>
+                  </div>
+                <% } else { %>
+                  <span class="doc-meta"><%= t('officer.checkInactive') %></span>
+                <% } %>
+              </td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <% if (detail.permohonan.status === 'Menunggu Verifikasi') { %>
+    <div class="section-block" data-decision-section>
+      <h2 class="section-heading"><%= t('officer.decisionTitle') %></h2>
+      <form
+        action="/petugas/permohonan/<%= detail.permohonan.idPermohonan %>/keputusan"
+        method="POST"
+        data-officer-decision-form
+        data-msg-saving="<%= t('officer.savingDecision') %>"
+        data-msg-choose-decision="<%= t('officer.decisionChooseRequired') %>"
+        data-msg-reason-required="<%= t('officer.decisionReasonRequired') %>"
+        data-msg-hint-required="<%= t('officer.notesHintRequired') %>"
+        data-msg-hint-optional="<%= t('officer.notesHintOptional') %>"
+        data-msg-locked="<%= t('officer.decisionLocked') %>"
+        data-msg-decision-net-error="<%= t('officer.decisionNetError') %>"
+      >
+        <div class="alert" data-decision-feedback hidden></div>
+        <div class="field">
+          <label for="hasil"><%= t('officer.chooseDecision') %> <span class="req">*</span></label>
+          <select class="input-control" id="hasil" name="hasil" required>
+            <option value=""><%= t('officer.chooseDecisionPlaceholder') %></option>
+            <option value="Disetujui"><%= t('officer.optApprove') %></option>
+            <option value="Perlu Perbaikan"><%= t('officer.optRevision') %></option>
+            <option value="Ditolak"><%= t('officer.optReject') %></option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="catatan">
+            <%= t('officer.notesLabel') %>
+            <span class="req" data-notes-req hidden>*</span>
+          </label>
+          <textarea
+            class="input-control"
+            id="catatan"
+            name="catatan"
+            rows="3"
+            maxlength="500"
+            aria-describedby="catatan-hint"
+            placeholder="<%= t('officer.notesPlaceholder') %>"
+          ></textarea>
+          <p class="doc-meta" id="catatan-hint" data-notes-hint style="margin: 4px 0 0;"><%= t('officer.notesHintOptional') %></p>
+        </div>
+
+        <div class="actions">
+          <button class="btn-primary" type="submit"><%= t('officer.submitDecision') %></button>
+        </div>
+      </form>
+    </div>
+  <% } %>
+
+  <div class="section-block">
+    <h2 class="section-heading"><%= t('officer.historyTitle') %></h2>
+    <div
+      data-verification-history
+      data-label-officer="<%= t('detail.officerLabel') %>"
+      data-label-note="<%= t('detail.noteLabel') %>"
+      data-label-no-note="<%= t('detail.noExtraNote') %>"
+      data-label-nip="<%= t('detail.nipLabel') %>"
+    >
+      <% if (!detail.riwayatVerifikasi || detail.riwayatVerifikasi.length === 0) { %>
+        <div class="empty-state"><%= t('officer.noHistory') %></div>
+      <% } else { %>
+        <% for (const v of detail.riwayatVerifikasi) { %>
+          <article class="msg-card">
+            <div class="msg-head">
+              <strong><%= tStatus(v.hasil) %></strong>
+              <span class="msg-tag"><%= v.tglVerifikasi.slice(0, 19).replace('T', ' ') %></span>
+            </div>
+            <p class="msg-body" style="margin: 0;">
+              <%= t('detail.officerLabel') %> <%= v.namaPetugas %> (<%= t('detail.nipLabel') %> <%= v.nipPetugas %>)<br />
+              <%= t('detail.noteLabel') %> <%= v.catatan || t('detail.noExtraNote') %>
+            </p>
+          </article>
+        <% } %>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

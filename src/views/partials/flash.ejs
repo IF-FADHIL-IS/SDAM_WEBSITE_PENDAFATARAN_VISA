@@ -1,0 +1,5 @@
+<% if (typeof pesan !== 'undefined' && pesan) { %>
+  <div class="alert <%= (typeof sukses !== 'undefined' && sukses) ? 'alert-success' : 'alert-error' %>" role="alert">
+    <%= pesan %>
+  </div>
+<% } %>

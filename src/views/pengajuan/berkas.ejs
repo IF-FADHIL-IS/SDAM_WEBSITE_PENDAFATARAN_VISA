@@ -1,0 +1,125 @@
+<%- include('../partials/header', { judul: typeof judul !== 'undefined' ? judul : t('docs.title') }) %>
+
+<section class="card-frame wide">
+  <h1 class="screen-title"><%= t('docs.title') %></h1>
+  <p class="screen-sub">
+    <%= t('docs.subPrefix') %> <strong><%= detail.permohonan.nomorPermohonan %></strong> (<%= tVisa(detail.permohonan.kodeJenis, detail.permohonan.namaJenis) %>).
+    <%= t('docs.currentStatus') %> <span class="badge-status <%= badgeClass(detail.permohonan.status) %>"><%= tStatus(detail.permohonan.status) %></span>
+  </p>
+
+  <ol class="wizard-steps" aria-label="<%= t('nav.aria') %>">
+    <li class="wizard-step done"><%= t('wizard.step1') %></li>
+    <li class="wizard-step active"><%= t('wizard.step2') %></li>
+    <li class="wizard-step"><%= t('wizard.step3') %></li>
+    <li class="wizard-step"><%= t('wizard.step4') %></li>
+  </ol>
+
+  <%- include('../partials/flash', { pesan: typeof pesan !== 'undefined' ? pesan : null, sukses: typeof sukses !== 'undefined' ? sukses : false }) %>
+
+  <% if (detail.permohonan.status === 'Perlu Perbaikan' && detail.riwayatVerifikasi.length > 0) { %>
+    <% const catatanTerakhir = detail.riwayatVerifikasi[detail.riwayatVerifikasi.length - 1]; %>
+    <div class="alert alert-error" role="note">
+      <strong><%= t('docs.officerNoteTitle') %></strong> <%= catatanTerakhir.catatan || t('docs.officerNoteFallback') %>
+    </div>
+  <% } %>
+
+  <%
+    const mandatoryItems = detail.checklistDokumen.filter(c => c.syarat.wajib);
+    const uploadedMandatory = mandatoryItems.filter(c => c.berkas !== null).length;
+    const allowedAllFormats = detail.checklistDokumen.map(c => c.syarat.formatDiizinkan).filter((v, i, a) => a.indexOf(v) === i).join(' / ');
+  %>
+
+  <div class="note-box" style="margin-top: 0; margin-bottom: 16px;">
+    <strong><%= t('docs.securityTitle') %></strong> <%= t('docs.securityBody', { formats: allowedAllFormats }) %>
+    <div
+      style="margin-top: 6px; font-weight: 700;"
+      data-upload-summary
+      data-summary-template="<%= t('docs.summaryStatus') %>"
+    >
+      <%= t('docs.summaryStatus', { uploaded: uploadedMandatory, total: mandatoryItems.length }) %>
+    </div>
+  </div>
+
+  <% for (const item of detail.checklistDokumen) { %>
+    <article class="doc-item" data-doc-card>
+      <div class="doc-item-head">
+        <strong><%= item.syarat.urutan %>. <%= tDoc(item.syarat.kodeDokumen, item.syarat.namaDokumen) %> (<%= item.syarat.wajib ? t('visa.mandatory') : t('visa.optional') %>)</strong>
+        <% if (item.berkas) { %>
+          <span class="badge-status <%= badgeClass(item.berkas.statusBerkas) %>" data-doc-badge><%= tStatus(item.berkas.statusBerkas) %></span>
+        <% } else { %>
+          <span class="badge-status badge-draf" data-doc-badge><%= t('docs.notUploaded') %></span>
+        <% } %>
+      </div>
+
+      <p class="doc-meta">
+        <%= t('docs.allowedFormat') %> <strong><%= item.syarat.formatDiizinkan %></strong> | <%= t('docs.maxSize') %> <strong><%= Math.round(item.syarat.maksUkuranByte / (1024 * 1024)) %> MB</strong>
+      </p>
+
+      <p class="doc-meta" data-saved-file-meta <%= item.berkas ? '' : 'hidden' %>>
+        <%= t('docs.savedFile') %>
+        <strong data-saved-name><%= item.berkas ? item.berkas.namaFile : '' %></strong>
+        (<span data-saved-size><%= item.berkas ? Math.max(1, Math.round(item.berkas.ukuran / 1024)) + ' KB' : '' %></span>,
+        <span data-saved-type><%= item.berkas ? item.berkas.mimeType : '' %></span>)
+        <a data-saved-link href="<%= item.berkas ? '/berkas/' + item.berkas.idBerkas : '#' %>" target="_blank" rel="noopener"><%= t('docs.viewFile') %></a>
+      </p>
+
+      <form
+        action="/pengajuan/<%= detail.permohonan.idPermohonan %>/berkas"
+        method="POST"
+        enctype="multipart/form-data"
+        data-ajax-upload
+        data-label-name="<%= t('docs.fileNameLabel') %>"
+        data-label-type="<%= t('docs.fileTypeLabel') %>"
+        data-label-size="<%= t('docs.fileSizeLabel') %>"
+        data-label-replace="<%= t('docs.replaceFile') %>"
+        data-btn-update="<%= t('docs.updateBtn') %>"
+        data-msg-uploading="<%= t('docs.uploading') %>"
+        data-msg-success-short="<%= t('docs.uploadSuccessShort') %>"
+        data-msg-fail-short="<%= t('docs.uploadFailShort') %>"
+        data-msg-too-large="<%= t('docs.fileTooLargeClient') %>"
+        data-msg-empty-file="<%= t('docs.emptyFileClient') %>"
+        data-msg-no-file="<%= t('docs.noFileSelected') %>"
+      >
+        <input type="hidden" name="id_syarat" value="<%= item.syarat.idSyarat %>" />
+        <div class="field" style="margin-bottom: 10px;">
+          <label for="file_<%= item.syarat.idSyarat %>" data-input-label>
+            <%= item.berkas ? t('docs.replaceFile') : t('docs.chooseFile') %>
+          </label>
+          <input
+            class="input-control"
+            type="file"
+            id="file_<%= item.syarat.idSyarat %>"
+            name="syarat_<%= item.syarat.idSyarat %>"
+            accept="<%= item.syarat.formatDiizinkan.split(',').map(ext => '.' + ext.trim().toLowerCase()).join(',') %>"
+            required
+          />
+        </div>
+
+        <div class="upload-file-preview" data-file-preview hidden></div>
+
+        <div class="upload-progress-wrap" data-progress-wrap hidden>
+          <div class="doc-meta" style="margin: 0;" data-progress-text aria-live="polite">
+            <%= t('docs.progressLabel') %> (0%)
+          </div>
+          <div class="upload-progress-track" aria-hidden="true">
+            <div class="upload-progress-fill" data-progress-fill></div>
+          </div>
+        </div>
+
+        <button class="btn-secondary" type="submit">
+          <%= item.berkas ? t('docs.updateBtn') : t('docs.uploadBtn') %>
+        </button>
+
+        <div class="upload-feedback" data-upload-feedback hidden></div>
+      </form>
+    </article>
+  <% } %>
+
+  <div class="actions" style="margin-top: 20px;">
+    <a class="btn-primary" href="/pengajuan/<%= detail.permohonan.idPermohonan %>/pratinjau"><%= t('docs.toPreview') %></a>
+    <a class="btn-secondary" href="/pengajuan/<%= detail.permohonan.idPermohonan %>/edit"><%= t('docs.editApplicantData') %></a>
+    <a class="btn-secondary" href="/pengajuan/<%= detail.permohonan.idPermohonan %>"><%= t('docs.backToDetail') %></a>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,16 @@
+<%- include('../partials/header', { judul: typeof judul !== 'undefined' ? judul : t('title.404') }) %>
+
+<section class="card-frame narrow">
+  <h1 class="screen-title"><%= t('err.404Title') %></h1>
+  <p class="screen-sub"><%= t('err.404Sub') %></p>
+
+  <div class="alert alert-error" role="alert">
+    <%= typeof pesan !== 'undefined' && pesan ? pesan : t('err.notFoundPage') %>
+  </div>
+
+  <div class="actions">
+    <a class="btn-primary" href="/login"><%= t('err.backLogin') %></a>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,58 @@
+<%- include('../partials/header', { judul: typeof judul !== 'undefined' ? judul : t('history.title') }) %>
+
+<section class="card-frame extra-wide">
+  <h1 class="screen-title"><%= t('history.title') %></h1>
+  <p class="screen-sub"><%= t('history.sub') %></p>
+
+
+  <div class="actions" style="margin-bottom: 16px;">
+    <a class="btn-primary" href="/pengajuan/baru"><%= t('history.newBtn') %></a>
+    <a class="btn-secondary" href="/visa"><%= t('history.catalogBtn') %></a>
+  </div>
+
+  <% if (!daftarPermohonan || daftarPermohonan.length === 0) { %>
+    <div class="empty-state">
+      <%= t('history.empty') %>
+    </div>
+  <% } else { %>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th><%= t('table.appNumber') %></th>
+            <th><%= t('table.visaType') %></th>
+            <th><%= t('table.arrivalDate') %></th>
+            <th><%= t('table.fee') %></th>
+            <th><%= t('table.status') %></th>
+            <th><%= t('table.action') %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% for (const item of daftarPermohonan) { %>
+            <tr>
+              <td><strong><%= item.nomorPermohonan %></strong></td>
+              <td><%= tVisa(item.kodeJenis, item.namaJenis) %> (<%= item.kodeJenis %>)</td>
+              <td><%= item.tglKedatangan %></td>
+              <td>Rp <%= item.biaya.toLocaleString('id-ID') %></td>
+              <td><span class="badge-status <%= badgeClass(item.status) %>"><%= tStatus(item.status) %></span></td>
+              <td>
+                <div class="actions">
+                  <a class="btn-secondary" href="/pengajuan/<%= item.idPermohonan %>"><%= t('history.detailBtn') %></a>
+                  <% if (item.status === 'Draf' || item.status === 'Perlu Perbaikan') { %>
+                    <a class="btn-primary" href="/pengajuan/<%= item.idPermohonan %>/berkas"><%= t('history.continueBtn') %></a>
+                  <% } else if (item.status === 'Menunggu Pembayaran') { %>
+                    <a class="btn-primary" href="/pengajuan/<%= item.idPermohonan %>/pembayaran"><%= t('history.payBtn') %></a>
+                  <% } else if (item.status === 'Disetujui') { %>
+                    <a class="btn-primary" href="/evisa/<%= item.idPermohonan %>"><%= t('history.evisaBtn') %></a>
+                  <% } %>
+                </div>
+              </td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>

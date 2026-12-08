@@ -1,0 +1,68 @@
+<%- include('../partials/header', { judul: typeof judul !== 'undefined' ? judul : t('evisa.title') }) %>
+
+<section class="card-frame wide">
+  <h1 class="screen-title"><%= t('evisa.title') %></h1>
+  <p class="screen-sub"><%= t('evisa.sub', { number: data.visa.nomorPermohonan }) %></p>
+
+  <article class="evisa-sheet">
+    <div class="evisa-watermark-band" role="note">
+      <%= t('evisa.watermarkBanner') %>
+    </div>
+
+    <div class="evisa-layout">
+      <div>
+        <div class="kv-grid" style="margin-top: 0;">
+          <div class="kv-label"><%= t('evisa.number') %></div>
+          <div class="kv-value"><strong><%= data.visa.nomorVisa %></strong></div>
+
+          <div class="kv-label"><%= t('detail.appNumber') %></div>
+          <div class="kv-value"><%= data.visa.nomorPermohonan %></div>
+
+          <div class="kv-label"><%= t('detail.visaType') %></div>
+          <div class="kv-value"><%= tVisa(data.visa.kodeJenis, data.visa.namaJenis) %> (<%= data.visa.kodeJenis %>)</div>
+
+          <div class="kv-label"><%= t('evisa.holderName') %></div>
+          <div class="kv-value"><strong><%= data.visa.namaSesuaiPaspor %></strong></div>
+
+          <div class="kv-label"><%= t('detail.passportNo') %></div>
+          <div class="kv-value"><%= data.visa.noPaspor %></div>
+
+          <div class="kv-label"><%= t('detail.nationality') %></div>
+          <div class="kv-value"><%= tCountry(data.visa.kewarganegaraan) %></div>
+
+          <div class="kv-label"><%= t('detail.arrivalDate') %></div>
+          <div class="kv-value"><%= data.visa.tglKedatangan %></div>
+
+          <div class="kv-label"><%= t('evisa.issueDate') %></div>
+          <div class="kv-value"><%= data.visa.tglTerbit.slice(0, 10) %></div>
+
+          <div class="kv-label"><%= t('evisa.validUntil') %></div>
+          <div class="kv-value"><strong><%= data.visa.masaBerlaku.slice(0, 10) %></strong></div>
+
+          <div class="kv-label"><%= t('evisa.qrCode') %></div>
+          <div class="kv-value"><code><%= data.visa.kodeQr %></code></div>
+        </div>
+      </div>
+
+      <aside class="evisa-qr-box">
+        <%- data.qrSvg %>
+        <p class="doc-meta" style="margin-bottom: 6px;">
+          <%= t('evisa.qrHint') %>
+        </p>
+        <a href="<%= data.urlVerifikasi %>"><%= t('evisa.verifyLink') %></a>
+      </aside>
+    </div>
+
+    <div class="note-box">
+      <strong><%= t('evisa.disclaimerTitle') %></strong> <%= t('evisa.disclaimer') %>
+    </div>
+  </article>
+
+  <div class="actions" style="margin-top: 18px;">
+    <a class="btn-primary" href="/evisa/<%= data.visa.idPermohonan %>/pdf"><%= t('evisa.downloadPdfBtn') %></a>
+    <a class="btn-secondary" href="<%= data.urlVerifikasi %>"><%= t('evisa.openVerifyBtn') %></a>
+    <a class="btn-secondary" href="/pengajuan/<%= data.visa.idPermohonan %>"><%= t('docs.backToDetail') %></a>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

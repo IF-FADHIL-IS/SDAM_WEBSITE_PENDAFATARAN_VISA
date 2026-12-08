@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I-6 Form Verifikasi Berkas (Petugas) — Desain Visual SDAM VISA</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { margin: 0; background: #eef2f6; color: #1e293b; padding: 24px; }
+    .wireframe-frame { max-width: 760px; margin: 0 auto; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08); }
+    .topbar { background: #1e3a5f; color: #ffffff; padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; }
+    .topbar h1 { margin: 0; font-size: 15px; font-weight: 600; }
+    .badge-proto { background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
+    .content { padding: 22px; }
+    .screen-title { margin: 0 0 4px; font-size: 18px; color: #0f172a; }
+    .screen-sub { margin: 0 0 14px; font-size: 12px; color: #64748b; font-style: italic; }
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 4px; padding: 12px 14px; margin-bottom: 16px; font-size: 12px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 12px; }
+    th { background: #1e3a5f; color: #fff; text-align: left; padding: 9px 10px; font-weight: 600; }
+    td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; }
+    .select-box { border: 1px solid #94a3b8; border-radius: 4px; padding: 4px 8px; background: #f8fafc; font-size: 11px; display: inline-block; }
+    .link-view { color: #1e3a5f; text-decoration: underline; font-weight: 600; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px; color: #334155; }
+    .req { color: #dc2626; }
+    .radio-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 12px; }
+    .radio-dot { width: 14px; height: 14px; border: 2px solid #1e3a5f; border-radius: 50%; display: inline-block; position: relative; }
+    .radio-dot.active::after { content: ""; width: 6px; height: 6px; background: #1e3a5f; border-radius: 50%; position: absolute; top: 2px; left: 2px; }
+    .textarea-box { width: 100%; min-height: 70px; padding: 9px 11px; border: 1px solid #94a3b8; border-radius: 4px; background: #f8fafc; font-size: 12px; color: #64748b; }
+    .actions { display: flex; gap: 10px; }
+    .btn-primary { background: #1e3a5f; color: #fff; border: none; padding: 9px 18px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+    .btn-secondary { background: #fff; color: #1e3a5f; border: 1px solid #1e3a5f; padding: 9px 18px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+    .note { margin-top: 14px; padding: 9px 12px; background: #f1f5f9; border-left: 3px solid #1e3a5f; font-size: 11px; color: #475569; }
+    .nav-back { max-width: 760px; margin: 0 auto 12px; font-size: 12px; }
+    .nav-back a { color: #1e3a5f; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="nav-back"><a href="index.html">&larr; Kembali ke Daftar Desain Visual</a></div>
+  <div class="wireframe-frame">
+    <div class="topbar">
+      <h1>Sistem Pengajuan dan Verifikasi Visa Indonesia</h1>
+      <span class="badge-proto">PROTOTIPE DESAIN (I-6)</span>
+    </div>
+    <div class="content">
+      <h2 class="screen-title">Form Verifikasi Berkas Permohonan (Petugas)</h2>
+      <p class="screen-sub">Modul 3.0 Verifikasi Permohonan | UC-3.1 Verifikasi Berkas Permohonan | Aktor: Petugas</p>
+
+      <div class="info-grid">
+        <div><strong>Nomor Permohonan:</strong> VSA-2026-000123</div>
+        <div><strong>Status Permohonan:</strong> Menunggu Verifikasi</div>
+        <div><strong>Nama Pemohon:</strong> John Michael Smith</div>
+        <div><strong>No. Paspor / Negara:</strong> X1234567 / Australia</div>
+        <div><strong>Jenis Visa:</strong> Visa Kunjungan Bisnis</div>
+        <div><strong>Status Pembayaran:</strong> Lunas (Simulasi)</div>
+        <div><strong>Tgl Rencana Kedatangan:</strong> 15 Januari 2027</div>
+        <div><strong>Tujuan:</strong> Pertemuan kemitraan bisnis</div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Dokumen Persyaratan</th>
+            <th>Nama File</th>
+            <th>Pratinjau</th>
+            <th>Hasil Pemeriksaan <span class="req">*</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Scan Halaman Biodata Paspor</td>
+            <td>paspor_john.pdf</td>
+            <td><span class="link-view">Lihat</span></td>
+            <td><span class="select-box">Sesuai &#9662;</span></td>
+          </tr>
+          <tr>
+            <td>Pas Foto Berwarna Terbaru</td>
+            <td>foto_john.jpg</td>
+            <td><span class="link-view">Lihat</span></td>
+            <td><span class="select-box">Sesuai &#9662;</span></td>
+          </tr>
+          <tr>
+            <td>Surat Undangan Perusahaan di Indonesia</td>
+            <td>undangan_pt.pdf</td>
+            <td><span class="link-view">Lihat</span></td>
+            <td><span class="select-box">Tidak Sesuai &#9662;</span></td>
+          </tr>
+          <tr>
+            <td>Surat Tugas Perusahaan Asal</td>
+            <td>surat_tugas.pdf</td>
+            <td><span class="link-view">Lihat</span></td>
+            <td><span class="select-box">Sesuai &#9662;</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="field">
+        <label>Keputusan Hasil Verifikasi <span class="req">*</span></label>
+        <div class="radio-row"><span class="radio-dot"></span> <strong>Lengkap</strong> &rarr; Catat hasil verifikasi dan lanjut ke Form Keputusan (I-7 / UC-3.2)</div>
+        <div class="radio-row"><span class="radio-dot active"></span> <strong>Perlu Perbaikan</strong> &rarr; Ubah status menjadi <em>Perlu Perbaikan</em> &amp; kirim notifikasi (O-4)</div>
+      </div>
+
+      <div class="field">
+        <label>Catatan Petugas <span class="req">* (wajib bila ada berkas Tidak Sesuai / Perlu Perbaikan)</span></label>
+        <div class="textarea-box">Contoh: Surat undangan belum mencantumkan tanda tangan dan stempel penanggung jawab perusahaan (maks. 500 karakter)</div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" type="button">Simpan Hasil Verifikasi</button>
+        <button class="btn-secondary" type="button">Kembali ke Antrean (O-5)</button>
+      </div>
+
+      <div class="note">
+        <strong>Penyelarasan (P-04 &amp; P-05):</strong> Jika hasil dipilih <em>Lengkap</em>, status permohonan tetap <em>Menunggu Verifikasi</em> (tanpa status publik <em>BerkasLengkap</em>) dan Petugas diarahkan langsung ke <strong>I-7 Form Keputusan Persetujuan Visa</strong>. Jika <em>Perlu Perbaikan</em>, Pemohon mengunggah ulang lewat I-4 tanpa membayar ulang.
+      </div>
+    </div>
+  </div>
+</body>
+</html>

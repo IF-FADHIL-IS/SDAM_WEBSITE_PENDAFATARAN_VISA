@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I-4 Form Unggah Dokumen Persyaratan — Desain Visual SDAM VISA</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { margin: 0; background: #eef2f6; color: #1e293b; padding: 24px; }
+    .wireframe-frame { max-width: 720px; margin: 0 auto; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08); }
+    .topbar { background: #1e3a5f; color: #ffffff; padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; }
+    .topbar h1 { margin: 0; font-size: 15px; font-weight: 600; }
+    .badge-proto { background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
+    .content { padding: 22px; }
+    .screen-title { margin: 0 0 4px; font-size: 18px; color: #0f172a; }
+    .screen-sub { margin: 0 0 14px; font-size: 12px; color: #64748b; font-style: italic; }
+    .meta-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 4px; padding: 10px 14px; margin-bottom: 16px; font-size: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .upload-slot { border: 1px dashed #64748b; border-radius: 4px; padding: 12px 14px; margin-bottom: 12px; background: #f8fafc; }
+    .upload-title { font-size: 12px; font-weight: 600; color: #0f172a; margin-bottom: 4px; }
+    .req { color: #dc2626; }
+    .upload-hint { font-size: 11px; color: #64748b; }
+    .sim-banner { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 4px; padding: 9px 12px; margin: 12px 0 16px; font-size: 11px; color: #78350f; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-primary { background: #1e3a5f; color: #fff; border: none; padding: 9px 16px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+    .btn-secondary { background: #fff; color: #1e3a5f; border: 1px solid #1e3a5f; padding: 9px 16px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+    .nav-back { max-width: 720px; margin: 0 auto 12px; font-size: 12px; }
+    .nav-back a { color: #1e3a5f; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="nav-back"><a href="index.html">&larr; Kembali ke Daftar Desain Visual</a></div>
+  <div class="wireframe-frame">
+    <div class="topbar">
+      <h1>Sistem Pengajuan dan Verifikasi Visa Indonesia</h1>
+      <span class="badge-proto">PROTOTIPE DESAIN (I-4)</span>
+    </div>
+    <div class="content">
+      <h2 class="screen-title">Form Unggah Dokumen Persyaratan</h2>
+      <p class="screen-sub">Modul 2.0 Pengajuan Visa | UC-2.3 Unggah Dokumen Persyaratan | Aktor: Pemohon</p>
+
+      <div class="meta-box">
+        <div><strong>Nomor Permohonan:</strong> VSA-2026-000123</div>
+        <div><strong>Status:</strong> Draf / Menunggu Dokumen</div>
+        <div><strong>Jenis Visa:</strong> Visa Kunjungan Bisnis (contoh dinamis)</div>
+        <div><strong>Aturan Upload:</strong> Maks. 2 MB per berkas</div>
+      </div>
+
+      <div class="upload-slot">
+        <div class="upload-title">1. Scan Halaman Biodata Paspor <span class="req">*</span></div>
+        <div class="upload-hint">Seret file ke sini atau klik Pilih File &mdash; Format: PDF, JPG, JPEG, PNG | Maks. 2 MB</div>
+      </div>
+
+      <div class="upload-slot">
+        <div class="upload-title">2. Pas Foto Berwarna Terbaru <span class="req">*</span></div>
+        <div class="upload-hint">Seret file ke sini atau klik Pilih File &mdash; Format: JPG, JPEG, PNG | Maks. 2 MB</div>
+      </div>
+
+      <div class="upload-slot">
+        <div class="upload-title">3. Surat Undangan dari Perusahaan/Mitra di Indonesia <span class="req">*</span> <em>(dinamis sesuai Jenis Visa)</em></div>
+        <div class="upload-hint">Seret file ke sini atau klik Pilih File &mdash; Format: PDF, JPG, JPEG, PNG | Maks. 2 MB</div>
+      </div>
+
+      <div class="upload-slot">
+        <div class="upload-title">4. Surat Tugas / Keterangan dari Perusahaan Asal <span class="req">*</span> <em>(dinamis sesuai Jenis Visa)</em></div>
+        <div class="upload-hint">Seret file ke sini atau klik Pilih File &mdash; Format: PDF, JPG, JPEG, PNG | Maks. 2 MB</div>
+      </div>
+
+      <div class="sim-banner">
+        <strong>Keputusan Teknis Simulasi (P-09):</strong> Daftar kolom unggahan menyesuaikan 4 jenis visa simulasi. Aturan format &amp; batas 2 MB merupakan keputusan teknis simulasi prototipe, bukan ketentuan resmi Imigrasi.
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" type="button">Simpan Dokumen &amp; Lanjut ke Pembayaran</button>
+        <button class="btn-secondary" type="button">Kembali</button>
+      </div>
+      <p style="font-size:11px;color:#475569;margin-top:10px;">
+        <em>Mode Perbaikan (P-05 &amp; P-06): Jika permohonan berstatus <strong>Perlu Perbaikan</strong>, tombol utama tampil sebagai <strong>Kirim Perbaikan Dokumen</strong> dan status langsung kembali ke <strong>Menunggu Verifikasi</strong> tanpa membayar ulang.</em>
+      </p>
+    </div>
+  </div>
+</body>
+</html>

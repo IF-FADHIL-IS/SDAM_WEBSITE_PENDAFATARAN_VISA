@@ -1,0 +1,86 @@
+<%- include('../partials/header', { judul: typeof judul !== 'undefined' ? judul : t('admin.reportTitle') }) %>
+
+<section class="card-frame extra-wide">
+  <h1 class="screen-title"><%= t('admin.reportTitle') %></h1>
+  <p class="screen-sub"><%= t('admin.reportSub') %></p>
+
+
+  <div class="summary-strip" aria-label="<%= t('admin.reportTitle') %>">
+    <div class="summary-box">
+      <span class="summary-label"><%= t('admin.totalApplicants') %></span>
+      <span class="summary-value"><%= report.counts.totalPemohon %></span>
+    </div>
+    <div class="summary-box">
+      <span class="summary-label"><%= t('admin.totalApps') %></span>
+      <span class="summary-value"><%= report.counts.totalPengajuan %></span>
+    </div>
+    <div class="summary-box">
+      <span class="summary-label"><%= t('admin.totalApproved') %></span>
+      <span class="summary-value"><%= report.counts.disetujui %></span>
+    </div>
+    <div class="summary-box">
+      <span class="summary-label"><%= t('admin.totalEvisa') %></span>
+      <span class="summary-value"><%= report.counts.totalEvisa %></span>
+    </div>
+  </div>
+
+  <div class="summary-strip">
+    <div class="summary-box">
+      <span class="summary-label"><%= t('admin.totalPayments') %></span>
+      <span class="summary-value"><%= report.counts.totalPembayaranLunas %></span>
+    </div>
+    <div class="summary-box">
+      <span class="summary-label"><%= t('admin.totalVerifications') %></span>
+      <span class="summary-value"><%= report.counts.totalVerifikasi %></span>
+    </div>
+    <div class="summary-box">
+      <span class="summary-label"><%= t('admin.totalOfficers') %></span>
+      <span class="summary-value"><%= report.counts.totalPetugas %></span>
+    </div>
+    <div class="summary-box">
+      <span class="summary-label"><%= t('admin.totalRevenue') %></span>
+      <span class="summary-value" style="font-size: 16px;">Rp <%= report.counts.totalNominalLunas.toLocaleString('id-ID') %></span>
+    </div>
+  </div>
+
+  <div class="actions" style="margin-bottom: 16px;">
+    <a class="btn-primary" href="/admin/laporan/csv"><%= t('admin.exportCsv') %></a>
+    <a class="btn-secondary" href="/admin/pemohon"><%= t('admin.viewAllApplicants') %></a>
+    <a class="btn-secondary" href="/admin/pengajuan"><%= t('admin.viewAllApps') %></a>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th><%= t('table.visaType') %></th>
+          <th><%= t('admin.colTotalApps') %></th>
+          <th><%= t('admin.totalApproved') %></th>
+          <th><%= t('admin.colPendingVerify') %></th>
+          <th><%= t('admin.colNeedRevision') %></th>
+          <th><%= t('admin.colAwaitPay') %></th>
+          <th><%= t('admin.colDraft') %></th>
+          <th><%= t('dash.rejected') %></th>
+          <th><%= t('admin.colTotalPaid') %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% for (const row of report.rekapPerJenisVisa) { %>
+          <tr>
+            <td><strong><%= tVisa(row.kodeJenis, row.namaJenis) %></strong> (<%= row.kodeJenis %>)</td>
+            <td><%= row.totalPengajuan %></td>
+            <td><%= row.disetujui %></td>
+            <td><%= row.menungguVerifikasi %></td>
+            <td><%= row.perluPerbaikan %></td>
+            <td><%= row.menungguPembayaran %></td>
+            <td><%= row.draf %></td>
+            <td><%= row.ditolak %></td>
+            <td>Rp <%= row.totalBayar.toLocaleString('id-ID') %></td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

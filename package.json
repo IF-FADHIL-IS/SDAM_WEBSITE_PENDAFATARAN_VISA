@@ -1,0 +1,26 @@
+{
+  "name": "sdam-visa-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Prototipe Sistem Pengajuan dan Verifikasi Visa Indonesia (Proyek UAS SDAM)",
+  "scripts": {
+  "start:dev": "tsx src/server.ts",
+  "typecheck": "tsc --noEmit",
+  "build": "tsc",
+  "db:seed": "tsx src/db/seed.ts",
+  "test": "tsx --test tests/unit/*.test.ts tests/integration/*.test.ts"
+},
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/express-session": "^1.19.0",
+    "@types/node": "^25.0.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>O-3 Visa Elektronik (Simulasi Prototipe) — Desain Visual SDAM VISA</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { margin: 0; background: #eef2f6; color: #1e293b; padding: 24px; }
+    .wireframe-frame { max-width: 680px; margin: 0 auto; background: #ffffff; border: 2px solid #1e3a5f; border-radius: 6px; overflow: hidden; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08); }
+    .topbar { background: #1e3a5f; color: #ffffff; padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; }
+    .topbar h1 { margin: 0; font-size: 15px; font-weight: 600; }
+    .badge-proto { background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
+    .content { padding: 22px; }
+    .watermark { background: #fef2f2; border: 1px dashed #dc2626; color: #991b1b; padding: 10px 12px; border-radius: 4px; font-size: 11px; font-weight: 700; text-align: center; margin-bottom: 16px; }
+    .screen-title { margin: 0 0 4px; font-size: 18px; color: #0f172a; }
+    .screen-sub { margin: 0 0 14px; font-size: 12px; color: #64748b; font-style: italic; }
+    .visa-layout { display: grid; grid-template-columns: 1fr 165px; gap: 18px; align-items: start; margin-bottom: 16px; }
+    table.visa-info { width: 100%; border-collapse: collapse; font-size: 12px; }
+    table.visa-info td { padding: 6px 8px; border-bottom: 1px solid #e2e8f0; }
+    table.visa-info td:first-child { width: 160px; color: #64748b; font-weight: 600; }
+    .qr-box { border: 1px solid #cbd5e1; padding: 10px; border-radius: 4px; text-align: center; background: #f8fafc; }
+    .qr-label { font-size: 10px; color: #475569; margin-top: 6px; font-weight: 600; }
+    .actions { display: flex; gap: 10px; align-items: center; }
+    .btn-primary { background: #1e3a5f; color: #fff; border: none; padding: 9px 18px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+    .btn-secondary { background: #fff; color: #1e3a5f; border: 1px solid #1e3a5f; padding: 9px 18px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+    .footnote { margin-top: 12px; font-size: 11px; color: #475569; background: #f1f5f9; padding: 8px 12px; border-left: 3px solid #1e3a5f; }
+    .nav-back { max-width: 680px; margin: 0 auto 12px; font-size: 12px; }
+    .nav-back a { color: #1e3a5f; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="nav-back"><a href="index.html">&larr; Kembali ke Daftar Desain Visual</a></div>
+  <div class="wireframe-frame">
+    <div class="topbar">
+      <h1>Sistem Pengajuan dan Verifikasi Visa Indonesia</h1>
+      <span class="badge-proto">PROTOTIPE DESAIN (O-3)</span>
+    </div>
+    <div class="content">
+      <div class="watermark">
+        DOKUMEN SIMULASI PROTOTIPE &mdash; BUKAN VISA RESMI DIREKTORAT JENDERAL IMIGRASI REPUBLIK INDONESIA
+      </div>
+
+      <h2 class="screen-title">Visa Elektronik (Simulasi Prototipe)</h2>
+      <p class="screen-sub">Modul 4.0 Status dan Penerbitan Visa | UC-4.2 Unduh Visa Elektronik | Aktor: Pemohon | Media: Layar &amp; PDF Simulasi</p>
+
+      <div class="visa-layout">
+        <table class="visa-info">
+          <tr><td>Nomor Visa Simulasi</td><td>: <strong>EV-2026-0077123</strong></td></tr>
+          <tr><td>Nomor Permohonan</td><td>: VSA-2026-000123</td></tr>
+          <tr><td>Nama Pemegang</td><td>: JOHN MICHAEL SMITH</td></tr>
+          <tr><td>Nomor Paspor</td><td>: X1234567</td></tr>
+          <tr><td>Kewarganegaraan</td><td>: Australia</td></tr>
+          <tr><td>Jenis Visa</td><td>: Visa Kunjungan Bisnis (Simulasi)</td></tr>
+          <tr><td>Tanggal Terbit</td><td>: 15 Desember 2026</td></tr>
+          <tr><td>Berlaku Sampai (Simulasi)</td><td>: 13 Februari 2027 (60 hari)</td></tr>
+        </table>
+
+        <div class="qr-box">
+          <svg width="118" height="118" viewBox="0 0 29 29" xmlns="http://www.w3.org/2000/svg" aria-label="QR Simulasi">
+            <rect width="29" height="29" fill="#ffffff" />
+            <rect x="1" y="1" width="7" height="7" fill="#0f172a" />
+            <rect x="2" y="2" width="5" height="5" fill="#ffffff" />
+            <rect x="3" y="3" width="3" height="3" fill="#0f172a" />
+            <rect x="21" y="1" width="7" height="7" fill="#0f172a" />
+            <rect x="22" y="2" width="5" height="5" fill="#ffffff" />
+            <rect x="23" y="3" width="3" height="3" fill="#0f172a" />
+            <rect x="1" y="21" width="7" height="7" fill="#0f172a" />
+            <rect x="2" y="22" width="5" height="5" fill="#ffffff" />
+            <rect x="3" y="23" width="3" height="3" fill="#0f172a" />
+            <rect x="10" y="2" width="2" height="2" fill="#0f172a" />
+            <rect x="14" y="2" width="3" height="2" fill="#0f172a" />
+            <rect x="11" y="6" width="3" height="2" fill="#0f172a" />
+            <rect x="16" y="6" width="2" height="4" fill="#0f172a" />
+            <rect x="2" y="11" width="4" height="2" fill="#0f172a" />
+            <rect x="8" y="11" width="3" height="3" fill="#0f172a" />
+            <rect x="13" y="12" width="4" height="2" fill="#0f172a" />
+            <rect x="19" y="11" width="3" height="2" fill="#0f172a" />
+            <rect x="24" y="12" width="3" height="4" fill="#0f172a" />
+            <rect x="4" y="15" width="3" height="3" fill="#0f172a" />
+            <rect x="10" y="16" width="2" height="4" fill="#0f172a" />
+            <rect x="15" y="16" width="5" height="2" fill="#0f172a" />
+            <rect x="12" y="21" width="3" height="3" fill="#0f172a" />
+            <rect x="18" y="20" width="4" height="2" fill="#0f172a" />
+            <rect x="24" y="21" width="3" height="3" fill="#0f172a" />
+            <rect x="17" y="25" width="5" height="2" fill="#0f172a" />
+          </svg>
+          <div class="qr-label">Kode QR Verifikasi (Simulasi Prototipe)</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" type="button">Unduh PDF e-Visa Simulasi</button>
+        <button class="btn-secondary" type="button">Kembali ke Status (O-1)</button>
+      </div>
+
+      <div class="footnote">
+        <strong>Catatan:</strong> Tombol unduh hanya muncul jika status permohonan adalah <em>Disetujui</em>. Setiap klik <em>Unduh PDF e-Visa Simulasi</em> mencatat waktu pengunduhan pada sistem (UC-4.2).
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I-3 Form Permohonan Visa — Desain Visual SDAM VISA</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { margin: 0; background: #eef2f6; color: #1e293b; padding: 24px; }
+    .wireframe-frame { max-width: 720px; margin: 0 auto; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08); }
+    .topbar { background: #1e3a5f; color: #ffffff; padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; }
+    .topbar h1 { margin: 0; font-size: 15px; font-weight: 600; }
+    .badge-proto { background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
+    .content { padding: 22px; }
+    .screen-title { margin: 0 0 4px; font-size: 18px; color: #0f172a; }
+    .screen-sub { margin: 0 0 16px; font-size: 12px; color: #64748b; font-style: italic; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px; color: #334155; }
+    .req { color: #dc2626; }
+    .input-box { width: 100%; padding: 9px 11px; border: 1px solid #94a3b8; border-radius: 4px; background: #f8fafc; font-size: 12px; color: #64748b; }
+    .textarea-box { width: 100%; min-height: 68px; padding: 9px 11px; border: 1px solid #94a3b8; border-radius: 4px; background: #f8fafc; font-size: 12px; color: #64748b; }
+    .sim-card { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 4px; padding: 10px 12px; margin-bottom: 16px; font-size: 11px; color: #78350f; }
+    .actions { display: flex; gap: 10px; margin-top: 6px; }
+    .btn-primary { background: #1e3a5f; color: #fff; border: none; padding: 9px 18px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+    .btn-secondary { background: #fff; color: #1e3a5f; border: 1px solid #1e3a5f; padding: 9px 18px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+    .nav-back { max-width: 720px; margin: 0 auto 12px; font-size: 12px; }
+    .nav-back a { color: #1e3a5f; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="nav-back"><a href="index.html">&larr; Kembali ke Daftar Desain Visual</a></div>
+  <div class="wireframe-frame">
+    <div class="topbar">
+      <h1>Sistem Pengajuan dan Verifikasi Visa Indonesia</h1>
+      <span class="badge-proto">PROTOTIPE DESAIN (I-3)</span>
+    </div>
+    <div class="content">
+      <h2 class="screen-title">Form Permohonan &amp; Pilihan Jenis Visa</h2>
+      <p class="screen-sub">Modul 2.0 Pengajuan Visa | UC-2.1 Pilih Jenis Visa &amp; UC-2.2 Isi Formulir Permohonan Visa | Aktor: Pemohon</p>
+
+      <div class="field">
+        <label>Jenis Visa (UC-2.1, include) <span class="req">*</span></label>
+        <div class="input-box">Pilih: Visa Kunjungan Wisata/Sosial Budaya | Bisnis | Tinggal Terbatas Kerja | Tinggal Terbatas Studi &#9662;</div>
+      </div>
+
+      <div class="sim-card">
+        <strong>Ringkasan Jenis Visa Terpilih (DATA SIMULASI PROTOTIPE):</strong><br />
+        Contoh terpilih: <em>Visa Kunjungan Wisata/Sosial Budaya</em> &mdash; Biaya Simulasi: <strong>Rp 500.000</strong> | Masa Berlaku Simulasi: <strong>60 hari</strong>.<br />
+        <em>Catatan: Tarif, masa berlaku, dan daftar syarat dokumen hanya untuk demonstrasi prototipe, bukan ketentuan resmi Imigrasi.</em>
+      </div>
+
+      <div class="field">
+        <label>Nama Lengkap Sesuai Paspor <span class="req">*</span></label>
+        <div class="input-box">Tuliskan persis seperti di paspor (maks. 100 karakter)</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>Nomor Paspor <span class="req">*</span></label>
+          <div class="input-box">Contoh: X1234567 (6–9 karakter alfanumerik)</div>
+        </div>
+        <div class="field">
+          <label>Tanggal Lahir <span class="req">*</span></label>
+          <div class="input-box">dd/mm/yyyy (tidak melebihi hari ini)</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>Tanggal Berlaku Paspor <span class="req">*</span></label>
+          <div class="input-box">dd/mm/yyyy (minimal 6 bulan setelah tanggal kedatangan)</div>
+        </div>
+        <div class="field">
+          <label>Tanggal Rencana Kedatangan <span class="req">*</span></label>
+          <div class="input-box">dd/mm/yyyy (tidak lebih awal dari hari ini)</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Tujuan Kunjungan / Kedatangan <span class="req">*</span></label>
+        <div class="textarea-box">Jelaskan tujuan perjalanan sesuai jenis visa (maks. 500 karakter)</div>
+      </div>
+
+      <div class="field">
+        <label>Alamat Tinggal Selama di Indonesia <span class="req">*</span></label>
+        <div class="textarea-box">Nama hotel / alamat tempat tinggal / domisili sponsor (maks. 300 karakter)</div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" type="button">Simpan dan Lanjutkan</button>
+        <button class="btn-secondary" type="button">Simpan sebagai Draf</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

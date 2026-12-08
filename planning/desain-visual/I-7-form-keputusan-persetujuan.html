@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I-7 Form Keputusan Persetujuan Visa (Petugas) — Desain Visual SDAM VISA</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { margin: 0; background: #eef2f6; color: #1e293b; padding: 24px; }
+    .wireframe-frame { max-width: 680px; margin: 0 auto; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08); }
+    .topbar { background: #1e3a5f; color: #ffffff; padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; }
+    .topbar h1 { margin: 0; font-size: 15px; font-weight: 600; }
+    .badge-proto { background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
+    .content { padding: 22px; }
+    .screen-title { margin: 0 0 4px; font-size: 18px; color: #0f172a; }
+    .screen-sub { margin: 0 0 14px; font-size: 12px; color: #64748b; font-style: italic; }
+    .summary { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 4px; padding: 12px 14px; margin-bottom: 16px; font-size: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 6px; color: #334155; }
+    .req { color: #dc2626; }
+    .radio-row { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; font-size: 12px; }
+    .radio-dot { width: 14px; height: 14px; border: 2px solid #1e3a5f; border-radius: 50%; display: inline-block; position: relative; }
+    .radio-dot.active::after { content: ""; width: 6px; height: 6px; background: #1e3a5f; border-radius: 50%; position: absolute; top: 2px; left: 2px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .input-box { width: 100%; padding: 9px 11px; border: 1px solid #94a3b8; border-radius: 4px; background: #f8fafc; font-size: 12px; color: #334155; }
+    .textarea-box { width: 100%; min-height: 70px; padding: 9px 11px; border: 1px solid #94a3b8; border-radius: 4px; background: #f8fafc; font-size: 12px; color: #64748b; }
+    .sim-banner { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 4px; padding: 9px 12px; margin-bottom: 16px; font-size: 11px; color: #78350f; }
+    .actions { display: flex; gap: 10px; }
+    .btn-primary { background: #1e3a5f; color: #fff; border: none; padding: 9px 18px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+    .btn-secondary { background: #fff; color: #1e3a5f; border: 1px solid #1e3a5f; padding: 9px 18px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+    .nav-back { max-width: 680px; margin: 0 auto 12px; font-size: 12px; }
+    .nav-back a { color: #1e3a5f; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="nav-back"><a href="index.html">&larr; Kembali ke Daftar Desain Visual</a></div>
+  <div class="wireframe-frame">
+    <div class="topbar">
+      <h1>Sistem Pengajuan dan Verifikasi Visa Indonesia</h1>
+      <span class="badge-proto">PROTOTIPE DESAIN (I-7)</span>
+    </div>
+    <div class="content">
+      <h2 class="screen-title">Form Keputusan Persetujuan Visa (Petugas)</h2>
+      <p class="screen-sub">Modul 3.0 Verifikasi Permohonan | UC-3.2 Putuskan Persetujuan Visa (extend UC-3.1) | Aktor: Petugas</p>
+
+      <div class="summary">
+        <div><strong>Nomor Permohonan:</strong> VSA-2026-000123</div>
+        <div><strong>Hasil Verifikasi (UC-3.1):</strong> Lengkap</div>
+        <div><strong>Nama Pemohon:</strong> John Michael Smith</div>
+        <div><strong>Jenis Visa Diajukan:</strong> Visa Kunjungan Bisnis</div>
+      </div>
+
+      <div class="field">
+        <label>Keputusan Akhir <span class="req">*</span></label>
+        <div class="radio-row"><span class="radio-dot active"></span> <strong>Setujui</strong> &rarr; Ubah status ke <em>Disetujui</em>, terbitkan e-Visa simulasi (O-3), kirim notifikasi (O-4)</div>
+        <div class="radio-row"><span class="radio-dot"></span> <strong>Tolak</strong> &rarr; Ubah status ke <em>Ditolak</em>, kirim notifikasi beserta alasan (O-4)</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>Konfirmasi Jenis Visa (jika Setujui) <span class="req">*</span></label>
+          <div class="input-box">Visa Kunjungan Bisnis &#9662;</div>
+        </div>
+        <div class="field">
+          <label>Konfirmasi Masa Berlaku Simulasi (jika Setujui) <span class="req">*</span></label>
+          <div class="input-box">60 hari (s.d. 14 Februari 2027)</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Alasan Penolakan <span class="req">* (wajib diisi jika keputusan Tolak)</span></label>
+        <div class="textarea-box">Wajib diisi apabila Petugas memilih Tolak (maks. 500 karakter)</div>
+      </div>
+
+      <div class="sim-banner">
+        <strong>Penegasan Simulasi Prototipe:</strong> Persetujuan pada layar ini hanya menerbitkan objek <em>Visa</em> dan dokumen PDF/QR simulasi untuk demonstrasi, bukan penerbitan visa resmi oleh Direktorat Jenderal Imigrasi RI.
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" type="button">Konfirmasi &amp; Simpan Keputusan</button>
+        <button class="btn-secondary" type="button">Batal</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<%- include('../partials/header', { judul: typeof judul !== 'undefined' ? judul : 'Manajemen Akun' }) %>
+
+<section class="card-frame extra-wide">
+  <h1 class="screen-title">Manajemen Akun</h1>
+  <p class="screen-sub">Total <%= hasil.total %> akun sesuai filter. Kelola akun ADMIN, PETUGAS, dan PEMOHON dari satu tempat.</p>
+
+  <%- include('../partials/flash') %>
+
+  <nav class="wizard-steps" aria-label="Submenu Manajemen Akun">
+    <a class="wizard-step active" style="text-decoration: none;" href="/admin/akun">Akun Aktif</a>
+    <a class="wizard-step" style="text-decoration: none;" href="/admin/akun/terhapus">Akun Terhapus</a>
+  </nav>
+
+  <form class="filter-bar" action="/admin/akun" method="GET">
+    <div class="field" style="margin-bottom: 0;">
+      <label for="q">Cari Nama / Email / Paspor / NIP</label>
+      <input class="input-control" type="text" id="q" name="q" value="<%= filter.q || '' %>" placeholder="Ketik kata kunci" />
+    </div>
+
+    <div class="field" style="margin-bottom: 0;">
+      <label for="peran">Peran</label>
+      <select class="input-control" id="peran" name="peran">
+        <option value="SEMUA" <%= filter.peran === 'SEMUA' ? 'selected' : '' %>>Semua</option>
+        <option value="ADMIN" <%= filter.peran === 'ADMIN' ? 'selected' : '' %>>ADMIN</option>
+        <option value="PETUGAS" <%= filter.peran === 'PETUGAS' ? 'selected' : '' %>>PETUGAS</option>
+        <option value="PEMOHON" <%= filter.peran === 'PEMOHON' ? 'selected' : '' %>>PEMOHON</option>
+      </select>
+    </div>
+
+    <div class="field" style="margin-bottom: 0;">
+      <label for="status">Status</label>
+      <select class="input-control" id="status" name="status">
+        <option value="SEMUA" <%= filter.status === 'SEMUA' ? 'selected' : '' %>>Semua</option>
+        <option value="AKTIF" <%= filter.status === 'AKTIF' ? 'selected' : '' %>>Aktif</option>
+        <option value="NONAKTIF" <%= filter.status === 'NONAKTIF' ? 'selected' : '' %>>Nonaktif</option>
+      </select>
+    </div>
+
+    <div class="field" style="margin-bottom: 0;">
+      <label for="pageSize">Per Halaman</label>
+      <select class="input-control" id="pageSize" name="pageSize">
+        <option value="10" <%= filter.pageSize === 10 ? 'selected' : '' %>>10</option>
+        <option value="25" <%= filter.pageSize === 25 ? 'selected' : '' %>>25</option>
+        <option value="50" <%= filter.pageSize === 50 ? 'selected' : '' %>>50</option>
+        <option value="100" <%= filter.pageSize === 100 ? 'selected' : '' %>>100</option>
+        <option value="200" <%= filter.pageSize === 200 ? 'selected' : '' %>>200</option>
+      </select>
+    </div>
+
+    <div class="actions" style="grid-column: span 2;">
+      <button class="btn-primary" type="submit">Terapkan Filter</button>
+      <a class="btn-secondary" href="/admin/akun">Reset</a>
+      <a class="btn-primary" href="/admin/akun/baru">Tambah Akun</a>
+    </div>
+  </form>
+
+  <p class="doc-meta">
+    Halaman <%= hasil.page %> dari <%= hasil.totalPages %> |
+    Menampilkan <%= hasil.items.length %> dari <%= hasil.total %> akun
+  </p>
+
+  <% if (!hasil.items || hasil.items.length === 0) { %>
+    <div class="empty-state">Tidak ada akun yang sesuai filter.</div>
+  <% } else { %>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nama / Email</th>
+            <th>Peran</th>
+            <th>Data Khusus</th>
+            <th>Status</th>
+            <th>Dibuat</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% for (const item of hasil.items) { %>
+            <tr>
+              <td><%= item.idPengguna %></td>
+              <td>
+                <strong><%= item.nama %></strong><br />
+                <span class="doc-meta"><%= item.email %></span>
+              </td>
+              <td><span class="badge-status badge-menunggu-verifikasi"><%= item.peran %></span></td>
+              <td>
+                <% if (item.peran === 'PEMOHON') { %>
+                  <span class="doc-meta">Paspor: <%= item.noPaspor || '-' %></span>
+                <% } else if (item.peran === 'PETUGAS') { %>
+                  <span class="doc-meta">NIP: <%= item.nip || '-' %></span><br />
+                  <span class="doc-meta">Jabatan: <%= item.jabatan || '-' %></span>
+                <% } else { %>
+                  <span class="doc-meta">Akun administrator</span>
+                <% } %>
+              </td>
+              <td>
+                <span class="badge-status <%= item.dihapus ? 'badge-ditolak' : item.aktif ? 'badge-disetujui' : 'badge-draf' %>">
+                  <%= item.dihapus ? 'Dihapus' : item.aktif ? 'Aktif' : 'Nonaktif' %>
+                </span>
+              </td>
+              <td><%= String(item.createdAt).slice(0, 10) %></td>
+              <td><a class="btn-primary" href="/admin/akun/<%= item.idPengguna %>">Kelola</a></td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+
+    <% if (hasil.totalPages > 1) { %>
+      <%
+        const qEnc = encodeURIComponent(filter.q || '');
+        const peranEnc = encodeURIComponent(filter.peran || 'SEMUA');
+        const statusEnc = encodeURIComponent(filter.status || 'SEMUA');
+        const queryDasar = 'q=' + qEnc + '&peran=' + peranEnc + '&status=' + statusEnc + '&pageSize=' + hasil.pageSize;
+      %>
+      <div class="actions" style="margin-top: 16px;">
+        <% if (hasil.page > 1) { %>
+          <a class="btn-secondary" href="/admin/akun?<%= queryDasar %>&page=<%= hasil.page - 1 %>">Sebelumnya</a>
+        <% } %>
+        <% if (hasil.page < hasil.totalPages) { %>
+          <a class="btn-primary" href="/admin/akun?<%= queryDasar %>&page=<%= hasil.page + 1 %>">Berikutnya</a>
+        <% } %>
+      </div>
+    <% } %>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>

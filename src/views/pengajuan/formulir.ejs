@@ -1,0 +1,136 @@
+<%- include('../partials/header', { judul: typeof judul !== 'undefined' ? judul : t('title.formNew') }) %>
+
+<section class="card-frame wide">
+  <h1 class="screen-title"><%= modeEdit ? t('form.editTitle') : t('form.newTitle') %></h1>
+  <p class="screen-sub"><%= t('form.sub') %></p>
+
+  <ol class="wizard-steps" aria-label="<%= t('nav.aria') %>">
+    <li class="wizard-step active"><%= t('wizard.step1') %></li>
+    <li class="wizard-step"><%= t('wizard.step2') %></li>
+    <li class="wizard-step"><%= t('wizard.step3') %></li>
+    <li class="wizard-step"><%= t('wizard.step4') %></li>
+  </ol>
+
+  <%- include('../partials/flash', { pesan: typeof pesan !== 'undefined' ? pesan : null, sukses: typeof sukses !== 'undefined' ? sukses : false }) %>
+
+  <form action="<%= actionUrl %>" method="POST">
+    <div class="field">
+      <label for="kode_jenis"><%= t('form.visaType') %> <span class="req">*</span></label>
+      <% if (modeEdit) { %>
+        <input type="hidden" name="kode_jenis" value="<%= nilaiForm.kode_jenis %>" />
+        <input class="input-control" type="text" id="kode_jenis" value="<%= tVisa(nilaiForm.kode_jenis, namaJenisTerpilih) %> (<%= nilaiForm.kode_jenis %>)" disabled />
+      <% } else { %>
+        <select class="input-control" id="kode_jenis" name="kode_jenis" required>
+          <option value=""><%= t('form.chooseVisaType') %></option>
+          <% for (const v of daftarVisa) { %>
+            <option value="<%= v.kodeJenis %>" <%= nilaiForm.kode_jenis === v.kodeJenis ? 'selected' : '' %>>
+              <%= tVisa(v.kodeJenis, v.namaJenis) %> (<%= v.kodeJenis %>) - Rp <%= v.biaya.toLocaleString('id-ID') %>
+            </option>
+          <% } %>
+        </select>
+      <% } %>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="nama_sesuai_paspor"><%= t('auth.fullName') %> <span class="req">*</span></label>
+        <input
+          class="input-control"
+          type="text"
+          id="nama_sesuai_paspor"
+          name="nama_sesuai_paspor"
+          maxlength="100"
+          value="<%= nilaiForm.nama_sesuai_paspor %>"
+          placeholder="<%= t('auth.fullNamePlaceholder') %>"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="no_paspor"><%= t('auth.passportNo') %> <span class="req">*</span></label>
+        <input
+          class="input-control"
+          type="text"
+          id="no_paspor"
+          name="no_paspor"
+          minlength="6"
+          maxlength="9"
+          value="<%= nilaiForm.no_paspor %>"
+          placeholder="<%= t('auth.passportPlaceholder') %>"
+          required
+        />
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="tgl_lahir"><%= t('auth.birthDate') %> <span class="req">*</span></label>
+        <input
+          class="input-control"
+          type="date"
+          id="tgl_lahir"
+          name="tgl_lahir"
+          value="<%= nilaiForm.tgl_lahir %>"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="tgl_berlaku_paspor"><%= t('form.passportExpiry') %> <span class="req">*</span></label>
+        <input
+          class="input-control"
+          type="date"
+          id="tgl_berlaku_paspor"
+          name="tgl_berlaku_paspor"
+          value="<%= nilaiForm.tgl_berlaku_paspor %>"
+          required
+        />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="tgl_kedatangan"><%= t('form.arrivalDate') %> <span class="req">*</span></label>
+      <input
+        class="input-control"
+        type="date"
+        id="tgl_kedatangan"
+        name="tgl_kedatangan"
+        value="<%= nilaiForm.tgl_kedatangan %>"
+        required
+      />
+    </div>
+
+    <div class="field">
+      <label for="tujuan"><%= t('form.purpose') %> <span class="req">*</span></label>
+      <textarea
+        class="input-control"
+        id="tujuan"
+        name="tujuan"
+        rows="3"
+        maxlength="300"
+        placeholder="<%= t('form.purposePlaceholder') %>"
+        required
+      ><%= nilaiForm.tujuan %></textarea>
+    </div>
+
+    <div class="field">
+      <label for="alamat_tinggal"><%= t('form.address') %> <span class="req">*</span></label>
+      <textarea
+        class="input-control"
+        id="alamat_tinggal"
+        name="alamat_tinggal"
+        rows="2"
+        maxlength="300"
+        placeholder="<%= t('form.addressPlaceholder') %>"
+        required
+      ><%= nilaiForm.alamat_tinggal %></textarea>
+    </div>
+
+    <div class="actions">
+      <button class="btn-primary" type="submit"><%= modeEdit ? t('form.saveEdit') : t('form.saveNew') %></button>
+      <a class="btn-secondary" href="<%= modeEdit && idPermohonan ? '/pengajuan/' + idPermohonan : '/visa' %>"><%= t('auth.cancel') %></a>
+    </div>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>

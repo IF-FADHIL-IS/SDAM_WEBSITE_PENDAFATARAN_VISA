@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I-1 Form Registrasi Akun — Desain Visual SDAM VISA</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { margin: 0; background: #eef2f6; color: #1e293b; padding: 24px; }
+    .wireframe-frame { max-width: 680px; margin: 0 auto; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08); }
+    .topbar { background: #1e3a5f; color: #ffffff; padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; }
+    .topbar h1 { margin: 0; font-size: 15px; font-weight: 600; }
+    .badge-proto { background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
+    .content { padding: 22px; }
+    .screen-title { margin: 0 0 4px; font-size: 18px; color: #0f172a; }
+    .screen-sub { margin: 0 0 18px; font-size: 12px; color: #64748b; font-style: italic; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px; color: #334155; }
+    .req { color: #dc2626; }
+    .input-box { width: 100%; padding: 9px 11px; border: 1px solid #94a3b8; border-radius: 4px; background: #f8fafc; font-size: 12px; color: #64748b; }
+    .check-row { display: flex; align-items: center; gap: 8px; font-size: 12px; margin: 12px 0 18px; color: #334155; }
+    .check-box { width: 14px; height: 14px; border: 1px solid #64748b; border-radius: 2px; display: inline-block; background: #fff; }
+    .actions { display: flex; gap: 10px; }
+    .btn-primary { background: #1e3a5f; color: #fff; border: none; padding: 9px 18px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+    .btn-secondary { background: #fff; color: #1e3a5f; border: 1px solid #1e3a5f; padding: 9px 18px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+    .note { margin-top: 14px; padding: 10px 12px; background: #f1f5f9; border-left: 3px solid #1e3a5f; font-size: 11px; color: #475569; }
+    .nav-back { max-width: 680px; margin: 0 auto 12px; font-size: 12px; }
+    .nav-back a { color: #1e3a5f; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="nav-back"><a href="index.html">&larr; Kembali ke Daftar Desain Visual</a></div>
+  <div class="wireframe-frame">
+    <div class="topbar">
+      <h1>Sistem Pengajuan dan Verifikasi Visa Indonesia</h1>
+      <span class="badge-proto">PROTOTIPE DESAIN (I-1)</span>
+    </div>
+    <div class="content">
+      <h2 class="screen-title">Form Registrasi Akun Pemohon</h2>
+      <p class="screen-sub">Modul 1.0 Pengelolaan Akun | UC-1.1 Registrasi Akun Pemohon | Aktor: Pemohon</p>
+
+      <div class="field">
+        <label>Nama Lengkap (sesuai Paspor) <span class="req">*</span></label>
+        <div class="input-box">Contoh: John Michael Smith (maks. 100 karakter, huruf dan spasi)</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>Nomor Paspor <span class="req">*</span></label>
+          <div class="input-box">Contoh: X1234567 (6–9 karakter alfanumerik, unik)</div>
+        </div>
+        <div class="field">
+          <label>Tanggal Lahir <span class="req">*</span></label>
+          <div class="input-box">dd/mm/yyyy (tidak melebihi tanggal hari ini)</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>Kewarganegaraan <span class="req">*</span></label>
+          <div class="input-box">Pilih negara asal &#9662;</div>
+        </div>
+        <div class="field">
+          <label>Email Aktif <span class="req">*</span></label>
+          <div class="input-box">nama@email.com (format email valid &amp; belum terdaftar)</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>Kata Sandi <span class="req">*</span></label>
+          <div class="input-box">Minimal 8 karakter, kombinasi huruf dan angka</div>
+        </div>
+        <div class="field">
+          <label>Konfirmasi Kata Sandi <span class="req">*</span></label>
+          <div class="input-box">Ulangi kata sandi (harus sama)</div>
+        </div>
+      </div>
+
+      <div class="check-row">
+        <span class="check-box"></span>
+        <span>Saya menyetujui syarat dan ketentuan layanan prototipe <span class="req">*</span></span>
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" type="button">Daftar</button>
+        <button class="btn-secondary" type="button">Batal</button>
+      </div>
+
+      <div class="note">
+        <strong>Catatan Simulasi (P-08):</strong> Setelah tombol <em>Daftar</em> ditekan dan data lolos validasi, sistem menyimpan akun berstatus belum aktif dan menampilkan tautan aktivasi simulasi pada panel pesan dalam aplikasi (O-4) tanpa mengirim email eksternal.
+      </div>
+    </div>
+  </div>
+</body>
+</html>

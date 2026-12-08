@@ -1,0 +1,114 @@
+<%- include('../partials/header', { judul: typeof judul !== 'undefined' ? judul : t('admin.applicantsTitle') }) %>
+
+<section class="card-frame extra-wide">
+  <h1 class="screen-title"><%= t('admin.applicantsTitle') %></h1>
+  <p class="screen-sub"><%= t('admin.applicantsSub', { total: hasil.total }) %></p>
+
+
+  <form class="filter-bar" action="/admin/pemohon" method="GET">
+    <div class="field" style="margin-bottom: 0;">
+      <label for="q"><%= t('officer.searchLabel') %></label>
+      <input
+        class="input-control"
+        type="text"
+        id="q"
+        name="q"
+        value="<%= filter.q || '' %>"
+        placeholder="<%= t('admin.searchApplicantsPlaceholder') %>"
+      />
+    </div>
+
+    <div class="field" style="margin-bottom: 0;">
+      <label for="pageSize"><%= t('admin.perPage') %></label>
+      <select class="input-control" id="pageSize" name="pageSize">
+        <option value="25" <%= filter.pageSize === 25 ? 'selected' : '' %>>25</option>
+        <option value="50" <%= filter.pageSize === 50 ? 'selected' : '' %>>50</option>
+        <option value="100" <%= filter.pageSize === 100 ? 'selected' : '' %>>100</option>
+        <option value="1000" <%= filter.pageSize === 1000 ? 'selected' : '' %>><%= t('admin.allOnPage', { count: 1000 }) %></option>
+      </select>
+    </div>
+
+    <div class="actions" style="grid-column: span 2;">
+      <button class="btn-primary" type="submit"><%= t('officer.applyFilter') %></button>
+      <a class="btn-secondary" href="/admin/pemohon"><%= t('officer.resetFilter') %></a>
+    </div>
+  </form>
+
+  <p class="doc-meta">
+    <%= t('admin.pageInfo', { page: hasil.page, totalPages: hasil.totalPages, shown: hasil.items.length, total: hasil.total }) %>
+  </p>
+
+  <% if (!hasil.items || hasil.items.length === 0) { %>
+    <div class="empty-state"><%= t('admin.noApplicants') %></div>
+  <% } else { %>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th><%= t('table.applicantName') %></th>
+            <th><%= t('table.passportNo') %></th>
+            <th><%= t('admin.colAccountStatus') %></th>
+            <th><%= t('admin.colLatestApp') %></th>
+            <th><%= t('table.status') %></th>
+            <th><%= t('admin.colEvisa') %></th>
+            <th><%= t('table.action') %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% for (const item of hasil.items) { %>
+            <tr>
+              <td><%= item.idPengguna %></td>
+              <td>
+                <strong><%= item.nama %></strong><br />
+                <span class="doc-meta"><%= item.email %></span>
+                <% if (String(item.email).endsWith('@gen.sdam-visa.local')) { %>
+                  <span class="badge-status badge-menunggu-verifikasi"><%= t('admin.generatorBadge') %></span>
+                <% } %>
+              </td>
+              <td><%= item.noPaspor %><br /><span class="doc-meta"><%= tCountry(item.kewarganegaraan) %></span></td>
+              <td>
+                <span class="badge-status <%= item.statusAktif ? 'badge-disetujui' : 'badge-draf' %>">
+                  <%= item.statusAktif ? t('admin.active') : t('admin.inactive') %>
+                </span>
+              </td>
+              <td>
+                <% if (item.nomorPermohonanTerbaru) { %>
+                  <strong><%= item.nomorPermohonanTerbaru %></strong><br />
+                  <span class="doc-meta"><%= tVisa(item.kodeJenisTerbaru || '', item.namaJenisTerbaru || '') %></span>
+                <% } else { %>
+                  -
+                <% } %>
+              </td>
+              <td>
+                <% if (item.statusPermohonanTerbaru) { %>
+                  <span class="badge-status <%= badgeClass(item.statusPermohonanTerbaru) %>"><%= tStatus(item.statusPermohonanTerbaru) %></span>
+                <% } else { %>
+                  -
+                <% } %>
+              </td>
+              <td><%= item.nomorVisaTerbaru || '-' %></td>
+              <td><a class="btn-primary" href="/admin/pemohon/<%= item.idPengguna %>"><%= t('admin.openApplicantDetail') %></a></td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+
+    <% if (hasil.totalPages > 1) { %>
+      <%
+        const qEnc = encodeURIComponent(filter.q || '');
+      %>
+      <div class="actions" style="margin-top: 16px;">
+        <% if (hasil.page > 1) { %>
+          <a class="btn-secondary" href="/admin/pemohon?q=<%= qEnc %>&pageSize=<%= hasil.pageSize %>&page=<%= hasil.page - 1 %>"><%= t('admin.prevPage') %></a>
+        <% } %>
+        <% if (hasil.page < hasil.totalPages) { %>
+          <a class="btn-primary" href="/admin/pemohon?q=<%= qEnc %>&pageSize=<%= hasil.pageSize %>&page=<%= hasil.page + 1 %>"><%= t('admin.nextPage') %></a>
+        <% } %>
+      </div>
+    <% } %>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>

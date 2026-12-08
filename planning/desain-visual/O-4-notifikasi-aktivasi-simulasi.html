@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>O-4 Notifikasi &amp; Panel Aktivasi Simulasi — Desain Visual SDAM VISA</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { margin: 0; background: #eef2f6; color: #1e293b; padding: 24px; }
+    .wireframe-frame { max-width: 720px; margin: 0 auto; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08); }
+    .topbar { background: #1e3a5f; color: #ffffff; padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; }
+    .topbar h1 { margin: 0; font-size: 15px; font-weight: 600; }
+    .badge-proto { background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
+    .content { padding: 22px; }
+    .screen-title { margin: 0 0 4px; font-size: 18px; color: #0f172a; }
+    .screen-sub { margin: 0 0 14px; font-size: 12px; color: #64748b; font-style: italic; }
+    .sim-banner { background: #fffbeb; border: 1px solid #fcd34d; color: #78350f; padding: 9px 12px; border-radius: 4px; font-size: 11px; margin-bottom: 16px; }
+    .msg-card { border: 1px solid #cbd5e1; border-radius: 5px; padding: 14px 16px; margin-bottom: 14px; background: #f8fafc; }
+    .msg-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 12px; }
+    .msg-tag { background: #1e3a5f; color: #fff; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 3px; }
+    .msg-tag.warn { background: #b45309; }
+    .msg-tag.ok { background: #15803d; }
+    .msg-body { font-size: 12px; line-height: 1.55; color: #334155; }
+    .sim-link { display: inline-block; margin-top: 8px; padding: 5px 10px; background: #e0e7ff; color: #1e3a8a; border-radius: 4px; font-size: 11px; font-weight: 600; }
+    .nav-back { max-width: 720px; margin: 0 auto 12px; font-size: 12px; }
+    .nav-back a { color: #1e3a5f; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="nav-back"><a href="index.html">&larr; Kembali ke Daftar Desain Visual</a></div>
+  <div class="wireframe-frame">
+    <div class="topbar">
+      <h1>Sistem Pengajuan dan Verifikasi Visa Indonesia</h1>
+      <span class="badge-proto">PROTOTIPE DESAIN (O-4)</span>
+    </div>
+    <div class="content">
+      <h2 class="screen-title">Panel Notifikasi &amp; Simulasi Pesan Email</h2>
+      <p class="screen-sub">Modul 1.0, 2.0, 3.0, 4.0 | UC-1.1, UC-2.4, UC-3.1, UC-3.2 | Aktor: Pemohon | Media: Dashboard &amp; Panel Simulasi</p>
+
+      <div class="sim-banner">
+        <strong>Keputusan P-08(a):</strong> Tautan aktivasi akun dan pemberitahuan perubahan status disimulasikan langsung di panel aplikasi tanpa server email eksternal (SMTP).
+      </div>
+
+      <div class="msg-card">
+        <div class="msg-head">
+          <strong>Subjek: [Simulasi] Aktivasi Akun Pemohon</strong>
+          <span class="msg-tag">UC-1.1 | 12/12/2026 13:50</span>
+        </div>
+        <div class="msg-body">
+          Yth. John Michael Smith, silakan klik tautan aktivasi simulasi di bawah ini untuk mengaktifkan akun Anda:<br />
+          <span class="sim-link">Aktivasi Akun Sekarang (Token Simulasi: ACT-2026-9910)</span>
+        </div>
+      </div>
+
+      <div class="msg-card">
+        <div class="msg-head">
+          <strong>Subjek: Permohonan VSA-2026-000123 Memerlukan Perbaikan Dokumen</strong>
+          <span class="msg-tag warn">UC-3.1 | 13/12/2026 10:15</span>
+        </div>
+        <div class="msg-body">
+          Status permohonan berubah menjadi <strong>Perlu Perbaikan</strong>.<br />
+          Catatan Petugas: <em>"Surat undangan perusahaan belum mencantumkan tanda tangan dan stempel penanggung jawab."</em>
+        </div>
+      </div>
+
+      <div class="msg-card">
+        <div class="msg-head">
+          <strong>Subjek: Permohonan Visa VSA-2026-000123 Disetujui (Simulasi)</strong>
+          <span class="msg-tag ok">UC-3.2 | 15/12/2026 11:05</span>
+        </div>
+        <div class="msg-body">
+          Yth. John Michael Smith,<br />
+          Permohonan visa Anda telah <strong>Disetujui</strong> (Simulasi Prototipe).<br />
+          Nomor Visa Simulasi: <strong>EV-2026-0077123</strong> | Berlaku sampai: 13 Februari 2027.<br />
+          Silakan unduh dokumen e-Visa simulasi pada menu <em>Status Permohonan (O-1 / O-3)</em>.
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

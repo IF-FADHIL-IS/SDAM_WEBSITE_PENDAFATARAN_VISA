@@ -1,0 +1,117 @@
+<%- include('../partials/header', { judul: judul }) %>
+
+<section class="card-frame wide">
+  <h1 class="screen-title"><%= mode === 'baru' ? 'Tambah Akun' : 'Kelola Akun' %></h1>
+  <p class="screen-sub">
+    <%= mode === 'baru' ? 'Buat akun ADMIN, PETUGAS, atau PEMOHON baru.' : 'Perbarui data akun, status, atau kata sandi.' %>
+  </p>
+
+  <%- include('../partials/flash') %>
+
+  <% if (formError) { %>
+    <div class="alert alert-error" role="alert"><%= formError %></div>
+  <% } %>
+
+  <div class="actions" style="margin-bottom: 16px;">
+    <a class="btn-secondary" href="<%= basePath %>">Kembali ke Daftar</a>
+    <% if (detail && detail.peran === 'PEMOHON') { %>
+      <a class="btn-secondary" href="/admin/pemohon/<%= detail.idPengguna %>">Lihat Data Pemohon</a>
+    <% } %>
+  </div>
+
+  <% if (detail) { %>
+    <div class="section-block">
+      <h2 class="section-heading">Ringkasan Akun</h2>
+      <div class="kv-grid">
+        <div class="kv-label">ID</div>
+        <div class="kv-value"><%= detail.idPengguna %></div>
+        <div class="kv-label">Peran</div>
+        <div class="kv-value"><%= detail.peran %></div>
+        <div class="kv-label">Status</div>
+        <div class="kv-value">
+          <span class="badge-status <%= detail.dihapus ? 'badge-ditolak' : detail.aktif ? 'badge-disetujui' : 'badge-draf' %>">
+            <%= detail.statusLabel %>
+          </span>
+        </div>
+        <div class="kv-label">Dibuat</div>
+        <div class="kv-value"><%= String(detail.createdAt).slice(0, 19).replace('T', ' ') %></div>
+      </div>
+    </div>
+  <% } %>
+
+  <% if (!detail || !detail.dihapus) { %>
+    <form action="<%= mode === 'baru' ? basePath : basePath + '/' + detail.idPengguna %>" method="POST">
+      <div class="section-block">
+        <h2 class="section-heading">Data Utama</h2>
+        <%- include('../partials/akun-form-fields', {
+          data,
+          detail,
+          izinkanPeran: mode === 'baru',
+          wajibSandi: mode === 'baru'
+        }) %>
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" type="submit"><%= mode === 'baru' ? 'Buat Akun' : 'Simpan Perubahan' %></button>
+        <a class="btn-secondary" href="<%= basePath %>">Batal</a>
+      </div>
+    </form>
+  <% } %>
+
+  <% if (detail && !detail.dihapus) { %>
+    <div class="section-block">
+      <h2 class="section-heading">Status Akun</h2>
+      <p class="doc-meta">Akun nonaktif tidak dapat login. Data dan riwayat akun tetap tersimpan.</p>
+      <form action="<%= basePath %>/<%= detail.idPengguna %>/status" method="POST">
+        <input type="hidden" name="aktif" value="<%= detail.aktif ? '0' : '1' %>" />
+        <button class="<%= detail.aktif ? 'btn-warning' : 'btn-primary' %>" type="submit">
+          <%= detail.aktif ? 'Nonaktifkan Akun' : 'Aktifkan Akun' %>
+        </button>
+      </form>
+    </div>
+
+    <div class="section-block">
+      <h2 class="section-heading">Reset Kata Sandi</h2>
+      <form action="<%= basePath %>/<%= detail.idPengguna %>/reset-password" method="POST">
+        <div class="field">
+          <label for="kata_sandi_baru">Kata Sandi Baru</label>
+          <input class="input-control" type="password" id="kata_sandi_baru" name="kata_sandi_baru" minlength="8" maxlength="50" required />
+        </div>
+        <div class="field">
+          <label for="konfirmasi_kata_sandi">Konfirmasi Kata Sandi Baru</label>
+          <input class="input-control" type="password" id="konfirmasi_kata_sandi" name="konfirmasi_kata_sandi" minlength="8" maxlength="50" required />
+        </div>
+        <button class="btn-warning" type="submit">Reset Kata Sandi</button>
+      </form>
+    </div>
+
+    <div class="section-block">
+      <h2 class="section-heading">Hapus Akun</h2>
+      <p class="doc-meta">Penghapusan bersifat lunak: akun dinonaktifkan dan tidak dapat login, tetapi seluruh riwayat tetap tersimpan.</p>
+      <form action="<%= basePath %>/<%= detail.idPengguna %>/hapus" method="POST" onsubmit="return confirm('Hapus akun ini? Riwayat data tetap tersimpan.');">
+        <button class="btn-danger" type="submit">Hapus Akun</button>
+      </form>
+    </div>
+  <% } %>
+
+  <% if (detail && detail.dihapus) { %>
+    <div class="section-block">
+      <h2 class="section-heading">Pemulihan Akun</h2>
+      <div class="alert alert-info">
+        Akun ini sudah dihapus<%= detail.deletedAt ? ' pada ' + String(detail.deletedAt).slice(0, 19).replace('T', ' ') : '' %>.
+        Data riwayat tetap tersimpan dan akun tidak dapat digunakan untuk login.
+      </div>
+      <div class="actions">
+        <form action="<%= basePath %>/<%= detail.idPengguna %>/pulihkan" method="POST">
+          <button class="btn-primary" type="submit">Pulihkan Akun</button>
+        </form>
+        <form action="<%= basePath %>/<%= detail.idPengguna %>/hapus-permanen" method="POST" onsubmit="return confirm('Hapus permanen akun ini? Tindakan ini tidak dapat dibatalkan dan akan ditolak bila masih ada data terkait.');">
+          <button class="btn-danger" type="submit">Hapus Permanen</button>
+        </form>
+      </div>
+      <p class="doc-meta" style="margin-top: 10px;">Penghapusan permanen hanya dapat dilakukan bila akun tidak memiliki data terkait.</p>
+    </div>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>

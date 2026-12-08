@@ -1,0 +1,68 @@
+<%- include('../partials/header', { judul: typeof judul !== 'undefined' ? judul : t('notif.title') }) %>
+
+<section class="card-frame wide">
+  <h1 class="screen-title"><%= modeSimulasi ? t('notif.simTitle') : t('notif.title') %></h1>
+  <p class="screen-sub">
+    <%= modeSimulasi ? t('notif.simSub') : t('notif.sub') %>
+  </p>
+
+  <div class="sim-banner" role="note">
+    <strong><%= t('notif.infoBannerTitle') %></strong> <%= t('notif.infoBannerBody') %>
+  </div>
+
+  <% if (!daftarNotifikasi || daftarNotifikasi.length === 0) { %>
+    <div class="empty-state">
+      <%= t('notif.empty') %>
+      <% if (typeof currentUser === 'undefined' || !currentUser) { %>
+        <a href="/registrasi"><%= t('notif.emptyRegisterHint') %></a>
+      <% } %>
+    </div>
+  <% } else { %>
+    <% for (const item of daftarNotifikasi) { %>
+      <article class="msg-card <%= item.sudahDibaca ? '' : 'unread' %>">
+        <div class="msg-head">
+          <strong><%= item.subjek %></strong>
+          <span class="msg-tag <%= item.sudahDibaca ? 'read' : '' %>">
+            <%= item.saluran === 'email_simulasi' ? t('notif.channelEmail') : t('notif.channelDashboard') %> | <%= item.waktuKirim.slice(0, 19).replace('T', ' ') %>
+          </span>
+        </div>
+        <div class="msg-body">
+          <p style="margin: 0;"><%= item.pesan %></p>
+          <% if (item.tautanAksi) { %>
+            <% if (item.tautanAksi.startsWith('/aktivasi/') && typeof akunSudahAktif !== 'undefined' && akunSudahAktif) { %>
+              <p class="msg-status-done"><%= t('notif.alreadyActive') %></p>
+            <% } else if (item.tautanAksi.startsWith('/aktivasi/')) { %>
+              <div>
+                <a class="sim-link" href="<%= item.tautanAksi %>">
+                  <span><%= t('notif.activateNow') %></span>
+                  <code class="sim-link-path">(<%= item.tautanAksi %>)</code>
+                </a>
+              </div>
+            <% } else { %>
+              <div>
+                <a class="sim-link" href="<%= item.tautanAksi %>">
+                  <%= t('notif.openLink') %>
+                </a>
+              </div>
+            <% } %>
+          <% } %>
+          <% if (!modeSimulasi && !item.sudahDibaca && typeof currentUser !== 'undefined' && currentUser && currentUser.peran === 'PEMOHON') { %>
+            <form action="/notifikasi/<%= item.idNotifikasi %>/dibaca" method="POST" style="margin-top: 10px;">
+              <button class="btn-secondary" type="submit"><%= t('notif.markRead') %></button>
+            </form>
+          <% } %>
+        </div>
+      </article>
+    <% } %>
+  <% } %>
+
+  <div class="actions" style="margin-top: 18px;">
+    <% if (typeof currentUser !== 'undefined' && currentUser) { %>
+      <a class="btn-primary" href="/dashboard"><%= t('notif.backDashboard') %></a>
+    <% } else { %>
+      <a class="btn-primary" href="/login"><%= t('notif.goLogin') %></a>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

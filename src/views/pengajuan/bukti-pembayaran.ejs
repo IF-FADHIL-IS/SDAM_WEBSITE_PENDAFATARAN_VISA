@@ -1,0 +1,53 @@
+<%- include('../partials/header', { judul: typeof judul !== 'undefined' ? judul : t('pay.receiptTitle') }) %>
+
+<section class="card-frame">
+  <h1 class="screen-title"><%= t('pay.receiptTitle') %></h1>
+  <p class="screen-sub"><%= t('pay.receiptSub', { number: permohonan.nomorPermohonan }) %></p>
+
+  <%- include('../partials/flash', { pesan: typeof pesan !== 'undefined' ? pesan : null, sukses: typeof sukses !== 'undefined' ? sukses : false }) %>
+
+  <% if (!pembayaran) { %>
+    <div class="empty-state">
+      <%= t('pay.receiptEmpty') %>
+    </div>
+    <div class="actions" style="margin-top: 16px;">
+      <a class="btn-primary" href="/pengajuan/<%= permohonan.idPermohonan %>/pembayaran"><%= t('pay.goToPay') %></a>
+    </div>
+  <% } else { %>
+    <div class="kv-grid">
+      <div class="kv-label"><%= t('detail.receiptNumber') %></div>
+      <div class="kv-value"><strong><%= pembayaran.nomorBukti %></strong></div>
+
+      <div class="kv-label"><%= t('detail.appNumber') %></div>
+      <div class="kv-value"><%= permohonan.nomorPermohonan %></div>
+
+      <div class="kv-label"><%= t('table.applicantName') %></div>
+      <div class="kv-value"><%= permohonan.namaSesuaiPaspor %></div>
+
+      <div class="kv-label"><%= t('detail.visaType') %></div>
+      <div class="kv-value"><%= tVisa(permohonan.kodeJenis, permohonan.namaJenis) %></div>
+
+      <div class="kv-label"><%= t('detail.paymentMethod') %></div>
+      <div class="kv-value"><%= tPayMethod(pembayaran.metode) %></div>
+
+      <div class="kv-label"><%= t('detail.amount') %></div>
+      <div class="kv-value"><strong>Rp <%= pembayaran.jumlah.toLocaleString('id-ID') %></strong></div>
+
+      <div class="kv-label"><%= t('pay.txTime') %></div>
+      <div class="kv-value"><%= pembayaran.tglBayar.slice(0, 19).replace('T', ' ') %></div>
+
+      <div class="kv-label"><%= t('detail.paymentStatus') %></div>
+      <div class="kv-value"><span class="badge-status <%= badgeClass(pembayaran.statusBayar) %>"><%= tStatus(pembayaran.statusBayar) %></span></div>
+    </div>
+
+    <div class="actions" style="margin-top: 18px;">
+      <% if (pembayaran.statusBayar === 'Gagal Simulasi') { %>
+        <a class="btn-primary" href="/pengajuan/<%= permohonan.idPermohonan %>/pembayaran"><%= t('pay.retryPay') %></a>
+      <% } %>
+      <a class="btn-primary" href="/pengajuan/<%= permohonan.idPermohonan %>"><%= t('pay.trackApp') %></a>
+      <a class="btn-secondary" href="/pengajuan"><%= t('detail.backToHistory') %></a>
+    </div>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>

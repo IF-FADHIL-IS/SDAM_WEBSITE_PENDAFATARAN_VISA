@@ -1,0 +1,128 @@
+<%- include('./partials/header', { judul: typeof judul !== 'undefined' ? judul : t('dash.welcomePrefix') }) %>
+
+<section class="card-frame wide">
+  <h1 class="screen-title"><%= t('dash.welcomePrefix') %> <%= peranLabel %></h1>
+  <p class="screen-sub"><%= t('dash.welcomeSub', { name: namaPengguna }) %></p>
+
+
+  <% if (typeof currentUser !== 'undefined' && currentUser && currentUser.peran === 'PEMOHON') { %>
+    <div class="summary-strip" aria-label="<%= t('dash.recentApps') %>">
+      <div class="summary-box">
+        <span class="summary-label"><%= t('dash.totalApps') %></span>
+        <span class="summary-value"><%= ringkasan ? ringkasan.total : 0 %></span>
+      </div>
+      <div class="summary-box">
+        <span class="summary-label"><%= t('dash.needAction') %></span>
+        <span class="summary-value"><%= ringkasan ? ringkasan.perluTindakan : 0 %></span>
+      </div>
+      <div class="summary-box">
+        <span class="summary-label"><%= t('dash.inReview') %></span>
+        <span class="summary-value"><%= ringkasan ? ringkasan.verifikasi : 0 %></span>
+      </div>
+      <div class="summary-box">
+        <span class="summary-label"><%= t('dash.approvedVisa') %></span>
+        <span class="summary-value"><%= ringkasan ? ringkasan.disetujui : 0 %></span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a class="btn-primary" href="/visa"><%= t('dash.viewCatalogBtn') %></a>
+      <a class="btn-secondary" href="/pengajuan"><%= t('dash.historyBtn', { count: ringkasan ? ringkasan.total : 0 }) %></a>
+      <a class="btn-secondary" href="/notifikasi"><%= t('dash.notifBtn') %><%= typeof notifBelumDibaca === 'number' && notifBelumDibaca > 0 ? ' ' + t('dash.notifNew', { count: notifBelumDibaca }) : '' %></a>
+    </div>
+
+    <div class="section-block">
+      <h2 class="section-heading"><%= t('dash.recentApps') %></h2>
+      <% if (!daftarTerbaru || daftarTerbaru.length === 0) { %>
+        <div class="empty-state">
+          <%= t('dash.emptyApps') %>
+        </div>
+      <% } else { %>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th><%= t('table.appNumber') %></th>
+                <th><%= t('table.visaType') %></th>
+                <th><%= t('table.status') %></th>
+                <th><%= t('table.submitDate') %></th>
+                <th><%= t('table.action') %></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% for (const item of daftarTerbaru) { %>
+                <tr>
+                  <td><strong><%= item.nomorPermohonan %></strong></td>
+                  <td><%= tVisa(item.kodeJenis, item.namaJenis) %></td>
+                  <td><span class="badge-status <%= badgeClass(item.status) %>"><%= tStatus(item.status) %></span></td>
+                  <td><%= item.tglPengajuan.slice(0, 10) %></td>
+                  <td><a class="btn-secondary" href="/pengajuan/<%= item.idPermohonan %>"><%= t('table.viewDetail') %></a></td>
+                </tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </div>
+  <% } else if (typeof currentUser !== 'undefined' && currentUser && currentUser.peran === 'PETUGAS') { %>
+    <div class="summary-strip" aria-label="<%= t('dash.officerQueueTitle') %>">
+      <div class="summary-box">
+        <span class="summary-label"><%= t('dash.waitingReview') %></span>
+        <span class="summary-value"><%= ringkasanPetugas ? ringkasanPetugas.menungguVerifikasi : 0 %></span>
+      </div>
+      <div class="summary-box">
+        <span class="summary-label"><%= t('dash.needRevision') %></span>
+        <span class="summary-value"><%= ringkasanPetugas ? ringkasanPetugas.perluPerbaikan : 0 %></span>
+      </div>
+      <div class="summary-box">
+        <span class="summary-label"><%= t('dash.approved') %></span>
+        <span class="summary-value"><%= ringkasanPetugas ? ringkasanPetugas.disetujui : 0 %></span>
+      </div>
+      <div class="summary-box">
+        <span class="summary-label"><%= t('dash.rejected') %></span>
+        <span class="summary-value"><%= ringkasanPetugas ? ringkasanPetugas.ditolak : 0 %></span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a class="btn-primary" href="/petugas/antrean"><%= t('dash.openQueueBtn') %></a>
+      <a class="btn-secondary" href="/verifikasi-evisa"><%= t('dash.checkEvisaBtn') %></a>
+    </div>
+
+    <div class="section-block">
+      <h2 class="section-heading"><%= t('dash.officerQueueTitle') %></h2>
+      <% if (!antreanTerbaru || antreanTerbaru.length === 0) { %>
+        <div class="empty-state">
+          <%= t('dash.emptyQueue') %>
+        </div>
+      <% } else { %>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th><%= t('table.appNumber') %></th>
+                <th><%= t('table.applicantName') %></th>
+                <th><%= t('table.visaType') %></th>
+                <th><%= t('table.status') %></th>
+                <th><%= t('table.action') %></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% for (const item of antreanTerbaru) { %>
+                <tr>
+                  <td><strong><%= item.nomorPermohonan %></strong></td>
+                  <td><%= item.namaSesuaiPaspor %></td>
+                  <td><%= tVisa(item.kodeJenis, item.namaJenis) %></td>
+                  <td><span class="badge-status <%= badgeClass(item.status) %>"><%= tStatus(item.status) %></span></td>
+                  <td><a class="btn-primary" href="/petugas/permohonan/<%= item.idPermohonan %>"><%= t('table.inspect') %></a></td>
+                </tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </div>
+  <% } %>
+</section>
+
+<%- include('./partials/footer') %>

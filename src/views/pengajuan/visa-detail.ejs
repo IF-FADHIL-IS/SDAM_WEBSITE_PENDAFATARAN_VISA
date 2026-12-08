@@ -1,0 +1,59 @@
+<%- include('../partials/header', { judul: typeof judul !== 'undefined' ? judul : tVisa(visa.kodeJenis, visa.namaJenis) }) %>
+
+<section class="card-frame wide">
+  <span class="visa-card-code"><%= visa.kodeJenis %></span>
+  <h1 class="screen-title" style="margin-top: 8px;"><%= tVisa(visa.kodeJenis, visa.namaJenis) %></h1>
+  <p class="screen-sub"><%= t('visa.detailSub') %></p>
+
+
+  <div class="kv-grid">
+    <div class="kv-label"><%= t('visa.codeLabel') %></div>
+    <div class="kv-value"><strong><%= visa.kodeJenis %></strong></div>
+
+    <div class="kv-label"><%= t('visa.feeInfoLabel') %></div>
+    <div class="kv-value"><strong>Rp <%= visa.biaya.toLocaleString('id-ID') %></strong> <%= t('visa.feeInfoNote') %></div>
+
+    <div class="kv-label"><%= t('visa.validityInfoLabel') %></div>
+    <div class="kv-value"><strong><%= t('visa.days', { days: visa.masaBerlaku }) %></strong> <%= t('visa.validityInfoNote') %></div>
+
+    <div class="kv-label"><%= t('visa.excludedCountries') %></div>
+    <div class="kv-value">
+      <%= (visa.negaraDikecualikan && visa.negaraDikecualikan.length > 0) ? visa.negaraDikecualikan.map(c => tCountry(c)).join(', ') : t('visa.noExcluded') %>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <h2 class="section-heading"><%= t('visa.reqTableTitle') %></h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th><%= t('visa.reqColNo') %></th>
+            <th><%= t('visa.reqColName') %></th>
+            <th><%= t('visa.reqColFormat') %></th>
+            <th><%= t('visa.reqColSize') %></th>
+            <th><%= t('visa.reqColType') %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% visa.persyaratan.forEach((syarat, idx) => { %>
+            <tr>
+              <td><%= idx + 1 %></td>
+              <td><strong><%= tDoc(syarat.kodeDokumen, syarat.namaDokumen) %></strong></td>
+              <td><%= syarat.formatDiizinkan %></td>
+              <td><%= Math.round(syarat.maksUkuranByte / (1024 * 1024)) %> MB</td>
+              <td><%= syarat.wajib ? t('visa.mandatory') : t('visa.optional') %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="actions" style="margin-top: 20px;">
+    <a class="btn-primary" href="/pengajuan/baru?kode=<%= visa.kodeJenis %>"><%= t('visa.applyThisBtn') %></a>
+    <a class="btn-secondary" href="/visa"><%= t('visa.backToCatalog') %></a>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

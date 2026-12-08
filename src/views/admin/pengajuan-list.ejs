@@ -1,0 +1,115 @@
+<%- include('../partials/header', { judul: typeof judul !== 'undefined' ? judul : t('admin.appsTitle') }) %>
+
+<section class="card-frame extra-wide">
+  <h1 class="screen-title"><%= t('admin.appsTitle') %></h1>
+  <p class="screen-sub"><%= t('admin.appsSub', { total: hasil.total }) %></p>
+
+
+  <form class="filter-bar" action="/admin/pengajuan" method="GET">
+    <div class="field" style="margin-bottom: 0;">
+      <label for="q"><%= t('officer.searchLabel') %></label>
+      <input
+        class="input-control"
+        type="text"
+        id="q"
+        name="q"
+        value="<%= filter.q || '' %>"
+        placeholder="<%= t('admin.searchApplicantsPlaceholder') %>"
+      />
+    </div>
+
+    <div class="field" style="margin-bottom: 0;">
+      <label for="status"><%= t('officer.filterStatus') %></label>
+      <select class="input-control" id="status" name="status">
+        <option value="SEMUA" <%= (!filter.status || filter.status === 'SEMUA') ? 'selected' : '' %>><%= t('officer.allStatus') %></option>
+        <option value="Disetujui" <%= filter.status === 'Disetujui' ? 'selected' : '' %>><%= tStatus('Disetujui') %></option>
+        <option value="Menunggu Verifikasi" <%= filter.status === 'Menunggu Verifikasi' ? 'selected' : '' %>><%= tStatus('Menunggu Verifikasi') %></option>
+        <option value="Perlu Perbaikan" <%= filter.status === 'Perlu Perbaikan' ? 'selected' : '' %>><%= tStatus('Perlu Perbaikan') %></option>
+        <option value="Menunggu Pembayaran" <%= filter.status === 'Menunggu Pembayaran' ? 'selected' : '' %>><%= tStatus('Menunggu Pembayaran') %></option>
+        <option value="Ditolak" <%= filter.status === 'Ditolak' ? 'selected' : '' %>><%= tStatus('Ditolak') %></option>
+      </select>
+    </div>
+
+    <div class="field" style="margin-bottom: 0;">
+      <label for="kode_jenis"><%= t('officer.filterVisa') %></label>
+      <select class="input-control" id="kode_jenis" name="kode_jenis">
+        <option value="SEMUA" <%= (!filter.kodeJenis || filter.kodeJenis === 'SEMUA') ? 'selected' : '' %>><%= t('officer.allVisa') %></option>
+        <% for (const vt of daftarJenisVisa) { %>
+          <option value="<%= vt.kodeJenis %>" <%= filter.kodeJenis === vt.kodeJenis ? 'selected' : '' %>>
+            <%= vt.kodeJenis %> - <%= tVisa(vt.kodeJenis, vt.namaJenis) %>
+          </option>
+        <% } %>
+      </select>
+    </div>
+
+    <div class="actions">
+      <button class="btn-primary" type="submit"><%= t('officer.applyFilter') %></button>
+      <a class="btn-secondary" href="/admin/pengajuan"><%= t('officer.resetFilter') %></a>
+    </div>
+  </form>
+
+  <p class="doc-meta">
+    <%= t('admin.pageInfo', { page: hasil.page, totalPages: hasil.totalPages, shown: hasil.items.length, total: hasil.total }) %>
+  </p>
+
+  <% if (!hasil.items || hasil.items.length === 0) { %>
+    <div class="empty-state"><%= t('officer.emptyQueue') %></div>
+  <% } else { %>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th><%= t('table.appNumber') %></th>
+            <th><%= t('table.applicantName') %></th>
+            <th><%= t('table.visaType') %></th>
+            <th><%= t('table.status') %></th>
+            <th><%= t('detail.paymentSection') %></th>
+            <th><%= t('admin.colEvisa') %></th>
+            <th><%= t('table.action') %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% for (const item of hasil.items) { %>
+            <tr>
+              <td><strong><%= item.nomorPermohonan %></strong></td>
+              <td>
+                <a href="/admin/pemohon/<%= item.idPemohon %>"><%= item.namaSesuaiPaspor %></a><br />
+                <span class="doc-meta"><%= item.noPaspor %> | <%= tCountry(item.kewarganegaraan) %></span>
+              </td>
+              <td><%= tVisa(item.kodeJenis, item.namaJenis) %> (<%= item.kodeJenis %>)</td>
+              <td><span class="badge-status <%= badgeClass(item.status) %>"><%= tStatus(item.status) %></span></td>
+              <td>
+                <% if (item.statusBayar) { %>
+                  <span class="badge-status <%= badgeClass(item.statusBayar) %>"><%= tStatus(item.statusBayar) %></span><br />
+                  <span class="doc-meta"><%= item.nomorBukti %></span>
+                <% } else { %>
+                  -
+                <% } %>
+              </td>
+              <td><%= item.nomorVisa || '-' %></td>
+              <td><a class="btn-primary" href="/admin/pengajuan/<%= item.idPermohonan %>"><%= t('admin.openAppDetail') %></a></td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+
+    <% if (hasil.totalPages > 1) { %>
+      <%
+        const qEnc = encodeURIComponent(filter.q || '');
+        const stEnc = encodeURIComponent(filter.status || 'SEMUA');
+        const kjEnc = encodeURIComponent(filter.kodeJenis || 'SEMUA');
+      %>
+      <div class="actions" style="margin-top: 16px;">
+        <% if (hasil.page > 1) { %>
+          <a class="btn-secondary" href="/admin/pengajuan?q=<%= qEnc %>&status=<%= stEnc %>&kode_jenis=<%= kjEnc %>&pageSize=<%= hasil.pageSize %>&page=<%= hasil.page - 1 %>"><%= t('admin.prevPage') %></a>
+        <% } %>
+        <% if (hasil.page < hasil.totalPages) { %>
+          <a class="btn-primary" href="/admin/pengajuan?q=<%= qEnc %>&status=<%= stEnc %>&kode_jenis=<%= kjEnc %>&pageSize=<%= hasil.pageSize %>&page=<%= hasil.page + 1 %>"><%= t('admin.nextPage') %></a>
+        <% } %>
+      </div>
+    <% } %>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>

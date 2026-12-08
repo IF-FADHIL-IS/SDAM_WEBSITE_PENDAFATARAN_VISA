@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galeri Desain Visual Input &amp; Output — SDAM VISA</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { margin: 0; background: #eef2f6; color: #1e293b; padding: 28px; }
+    .container { max-width: 920px; margin: 0 auto; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08); }
+    .topbar { background: #1e3a5f; color: #fff; padding: 18px 24px; }
+    .topbar h1 { margin: 0 0 4px; font-size: 18px; }
+    .topbar p { margin: 0; font-size: 12px; color: #cbd5e1; }
+    .content { padding: 24px; }
+    .alert { background: #fffbeb; border: 1px solid #fcd34d; color: #78350f; padding: 10px 14px; border-radius: 4px; font-size: 12px; margin-bottom: 20px; }
+    h2 { font-size: 15px; color: #0f172a; margin: 18px 0 10px; border-bottom: 2px solid #1e3a5f; padding-bottom: 5px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 18px; }
+    th { background: #1e3a5f; color: #fff; text-align: left; padding: 9px 10px; }
+    td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; }
+    a { color: #1e3a5f; font-weight: 600; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <h1>Artefak Desain Visual Statis Input &amp; Output</h1>
+      <p>Sistem Pengajuan dan Verifikasi Visa Indonesia | 4 Modul &amp; 10 Use Case Terpadu (SDAM)</p>
+    </div>
+    <div class="content">
+      <div class="alert">
+        <strong>Catatan:</strong> Seluruh file di folder ini adalah <strong>rancangan visual statis (HTML/CSS/SVG)</strong> untuk dokumentasi desain SDAM, bukan aplikasi aktif. Seluruh data jenis visa, biaya, pembayaran, notifikasi, dan e-Visa PDF/QR merupakan <strong>simulasi prototipe</strong>.
+      </div>
+
+      <h2>1. Daftar Rancangan Visual Input (`I-1` s.d. `I-7`)</h2>
+      <table>
+        <thead>
+          <tr><th>Kode</th><th>Nama Form Input</th><th>Modul &amp; Use Case</th><th>Pengguna</th><th>Tautan Visual</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>I-1</code></td><td>Form Registrasi Akun Pemohon</td><td>1.0 | UC-1.1</td><td>Pemohon</td><td><a href="I-1-form-registrasi-akun.html">Buka Layar I-1</a></td></tr>
+          <tr><td><code>I-2</code></td><td>Form Login Autentikasi</td><td>1.0 | UC-1.2</td><td>Pemohon, Petugas</td><td><a href="I-2-form-login.html">Buka Layar I-2</a></td></tr>
+          <tr><td><code>I-3</code></td><td>Form Permohonan &amp; Pilihan Jenis Visa</td><td>2.0 | UC-2.1, UC-2.2</td><td>Pemohon</td><td><a href="I-3-form-permohonan-visa.html">Buka Layar I-3</a></td></tr>
+          <tr><td><code>I-4</code></td><td>Form Unggah Dokumen Persyaratan</td><td>2.0 | UC-2.3</td><td>Pemohon</td><td><a href="I-4-form-unggah-dokumen.html">Buka Layar I-4</a></td></tr>
+          <tr><td><code>I-5</code></td><td>Form Pembayaran Biaya Visa (Simulasi)</td><td>2.0 | UC-2.4</td><td>Pemohon</td><td><a href="I-5-form-pembayaran-simulasi.html">Buka Layar I-5</a></td></tr>
+          <tr><td><code>I-6</code></td><td>Form Verifikasi Berkas Permohonan</td><td>3.0 | UC-3.1</td><td>Petugas</td><td><a href="I-6-form-verifikasi-berkas.html">Buka Layar I-6</a></td></tr>
+          <tr><td><code>I-7</code></td><td>Form Keputusan Persetujuan Visa</td><td>3.0 | UC-3.2</td><td>Petugas</td><td><a href="I-7-form-keputusan-persetujuan.html">Buka Layar I-7</a></td></tr>
+        </tbody>
+      </table>
+
+      <h2>2. Daftar Rancangan Visual Output (`O-1` s.d. `O-6`)</h2>
+      <table>
+        <thead>
+          <tr><th>Kode</th><th>Nama Output</th><th>Modul &amp; Use Case</th><th>Pengguna</th><th>Media</th><th>Tautan Visual</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>O-1</code></td><td>Halaman Status Permohonan</td><td>4.0 | UC-4.1</td><td>Pemohon</td><td>Layar</td><td><a href="O-1-halaman-status-permohonan.html">Buka Layar O-1</a></td></tr>
+          <tr><td><code>O-2</code></td><td>Bukti Pembayaran Visa (Simulasi)</td><td>2.0 | UC-2.4</td><td>Pemohon</td><td>Layar &amp; PDF Simulasi</td><td><a href="O-2-bukti-pembayaran-simulasi.html">Buka Layar O-2</a></td></tr>
+          <tr><td><code>O-3</code></td><td>Visa Elektronik (Simulasi Prototipe)</td><td>4.0 | UC-4.2</td><td>Pemohon</td><td>Layar &amp; PDF Simulasi</td><td><a href="O-3-visa-elektronik-simulasi.html">Buka Layar O-3</a></td></tr>
+          <tr><td><code>O-4</code></td><td>Panel Notifikasi &amp; Simulasi Email</td><td>1.0–4.0 | UC-1.1, UC-2.4, UC-3.1, UC-3.2</td><td>Pemohon</td><td>Dashboard &amp; Panel Simulasi</td><td><a href="O-4-notifikasi-aktivasi-simulasi.html">Buka Layar O-4</a></td></tr>
+          <tr><td><code>O-5</code></td><td>Daftar Antrean dan Data Pengajuan</td><td>3.0 | UC-3.1</td><td>Petugas</td><td>Layar</td><td><a href="O-5-daftar-antrean-petugas.html">Buka Layar O-5</a></td></tr>
+          <tr><td><code>O-6</code></td><td>Laporan Rekapitulasi Pengajuan</td><td>3.0 | Pendukung UC-3.1</td><td>Petugas</td><td>Layar, PDF &amp; CSV/Excel Sederhana (Simulasi)</td><td><a href="O-6-laporan-rekapitulasi-pengajuan.html">Buka Layar O-6</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

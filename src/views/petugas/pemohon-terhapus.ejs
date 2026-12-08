@@ -1,0 +1,92 @@
+<%- include('../partials/header', { judul: typeof judul !== 'undefined' ? judul : 'Akun Pemohon Terhapus' }) %>
+
+<section class="card-frame extra-wide">
+  <h1 class="screen-title">Akun Pemohon Terhapus</h1>
+  <p class="screen-sub">Total <%= hasil.total %> akun pemohon terhapus sesuai filter. Petugas hanya dapat melihat daftar; pemulihan dan penghapusan permanen hanya dapat dilakukan Admin.</p>
+
+  <%- include('../partials/flash') %>
+
+  <nav class="wizard-steps" aria-label="Submenu Data Pemohon">
+    <a class="wizard-step" style="text-decoration: none;" href="/petugas/pemohon">Data Pemohon</a>
+    <a class="wizard-step active" style="text-decoration: none;" href="/petugas/pemohon/terhapus">Akun Terhapus</a>
+  </nav>
+
+  <form class="filter-bar" action="/petugas/pemohon/terhapus" method="GET">
+    <div class="field" style="margin-bottom: 0;">
+      <label for="q">Cari Nama / Email / Paspor</label>
+      <input class="input-control" type="text" id="q" name="q" value="<%= filter.q || '' %>" placeholder="Ketik kata kunci" />
+    </div>
+
+    <div class="field" style="margin-bottom: 0;">
+      <label for="pageSize">Per Halaman</label>
+      <select class="input-control" id="pageSize" name="pageSize">
+        <option value="10" <%= filter.pageSize === 10 ? 'selected' : '' %>>10</option>
+        <option value="25" <%= filter.pageSize === 25 ? 'selected' : '' %>>25</option>
+        <option value="50" <%= filter.pageSize === 50 ? 'selected' : '' %>>50</option>
+        <option value="100" <%= filter.pageSize === 100 ? 'selected' : '' %>>100</option>
+      </select>
+    </div>
+
+    <div class="actions" style="grid-column: span 2;">
+      <button class="btn-primary" type="submit">Terapkan Filter</button>
+      <a class="btn-secondary" href="/petugas/pemohon/terhapus">Reset</a>
+      <a class="btn-secondary" href="/petugas/pemohon">Kembali ke Data Pemohon</a>
+    </div>
+  </form>
+
+  <p class="doc-meta">
+    Halaman <%= hasil.page %> dari <%= hasil.totalPages %> |
+    Menampilkan <%= hasil.items.length %> dari <%= hasil.total %> akun pemohon terhapus
+  </p>
+
+  <% if (!hasil.items || hasil.items.length === 0) { %>
+    <div class="empty-state">Tidak ada akun pemohon terhapus yang sesuai filter.</div>
+  <% } else { %>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nama / Email</th>
+            <th>Paspor</th>
+            <th>Dihapus Pada</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% for (const item of hasil.items) { %>
+            <tr>
+              <td><%= item.idPengguna %></td>
+              <td>
+                <strong><%= item.nama %></strong><br />
+                <span class="doc-meta"><%= item.email %></span>
+              </td>
+              <td><%= item.noPaspor || '-' %></td>
+              <td>
+                <span class="doc-meta"><%= item.deletedAt ? String(item.deletedAt).slice(0, 19).replace('T', ' ') : '-' %></span>
+              </td>
+              <td><a class="btn-secondary" href="/petugas/pemohon/<%= item.idPengguna %>">Lihat</a></td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+
+    <% if (hasil.totalPages > 1) { %>
+      <%
+        const qEnc = encodeURIComponent(filter.q || '');
+        const queryDasar = 'q=' + qEnc + '&pageSize=' + hasil.pageSize;
+      %>
+      <div class="actions" style="margin-top: 16px;">
+        <% if (hasil.page > 1) { %>
+          <a class="btn-secondary" href="/petugas/pemohon/terhapus?<%= queryDasar %>&page=<%= hasil.page - 1 %>">Sebelumnya</a>
+        <% } %>
+        <% if (hasil.page < hasil.totalPages) { %>
+          <a class="btn-primary" href="/petugas/pemohon/terhapus?<%= queryDasar %>&page=<%= hasil.page + 1 %>">Berikutnya</a>
+        <% } %>
+      </div>
+    <% } %>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>

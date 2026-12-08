@@ -1,0 +1,154 @@
+<%- include('../partials/header', { judul: typeof judul !== 'undefined' ? judul : t('pay.title') }) %>
+
+<section class="card-frame extra-wide" data-payment-page>
+  <h1 class="screen-title"><%= t('pay.title') %></h1>
+  <p class="screen-sub"><%= t('pay.sub', { number: permohonan.nomorPermohonan, visa: tVisa(permohonan.kodeJenis, permohonan.namaJenis) }) %></p>
+
+  <div class="sim-banner" role="note">
+    <strong><%= t('pay.demoNoticeTitle') %></strong> <%= t('pay.demoNoticeBody') %>
+  </div>
+
+  <%- include('../partials/flash', { pesan: typeof pesan !== 'undefined' ? pesan : null, sukses: typeof sukses !== 'undefined' ? sukses : false }) %>
+
+  <div class="kv-grid">
+    <div class="kv-label"><%= t('detail.appNumber') %></div>
+    <div class="kv-value"><strong><%= permohonan.nomorPermohonan %></strong></div>
+
+    <div class="kv-label"><%= t('detail.visaType') %></div>
+    <div class="kv-value"><%= tVisa(permohonan.kodeJenis, permohonan.namaJenis) %> (<%= permohonan.kodeJenis %>)</div>
+
+    <div class="kv-label"><%= t('pay.totalFee') %></div>
+    <div class="kv-value"><strong>Rp <%= permohonan.biaya.toLocaleString('id-ID') %></strong></div>
+
+    <div class="kv-label"><%= t('pay.txRef') %></div>
+    <div class="kv-value"><code><%= channelDetails.internalRef %></code></div>
+
+    <div class="kv-label"><%= t('pay.deadline') %></div>
+    <div class="kv-value"><%= channelDetails.deadlineLabel %></div>
+
+    <div class="kv-label"><%= t('pay.currentStatus') %></div>
+    <div class="kv-value">
+      <% if (!pembayaran) { %>
+        <span class="badge-status badge-menunggu-bayar"><%= t('pay.statusPendingLabel') %></span>
+      <% } else { %>
+        <span class="badge-status <%= badgeClass(pembayaran.statusBayar) %>"><%= tStatus(pembayaran.statusBayar) %></span>
+        (<%= pembayaran.nomorBukti %>)
+      <% } %>
+    </div>
+  </div>
+
+  <% if (pembayaran && pembayaran.statusBayar === 'Lunas Simulasi') { %>
+    <div class="alert alert-success" role="status">
+      <%= t('pay.alreadyPaid') %>
+    </div>
+    <div class="actions">
+      <a class="btn-primary" href="/pengajuan/<%= permohonan.idPermohonan %>/bukti-pembayaran"><%= t('pay.viewReceipt') %></a>
+      <a class="btn-secondary" href="/pengajuan/<%= permohonan.idPermohonan %>"><%= t('pay.detailAppBtn') %></a>
+    </div>
+  <% } else if (permohonan.status !== 'Menunggu Pembayaran') { %>
+    <div class="alert alert-error" role="alert">
+      <%= t('pay.cannotPay', { status: tStatus(permohonan.status) }) %>
+    </div>
+    <div class="actions">
+      <a class="btn-secondary" href="/pengajuan/<%= permohonan.idPermohonan %>"><%= t('pay.backToDetailBtn') %></a>
+    </div>
+  <% } else { %>
+    <div class="alert" data-copy-feedback role="status" aria-live="polite" hidden></div>
+    <div class="alert" data-payment-status-feedback role="status" aria-live="polite" hidden></div>
+
+    <div class="payment-channels">
+      <article class="payment-channel-card" data-channel-method="QRIS Simulasi">
+        <h2 class="payment-channel-title"><%= t('pay.qrPanelTitle') %></h2>
+        <p class="doc-meta"><%= t('pay.qrDisclaimer') %></p>
+        <div class="payment-qr-box">
+          <%- channelDetails.qrSvg %>
+          <div class="doc-meta" style="margin: 4px 0 0;">
+            <%= t('pay.qrPayloadLabel') %>: <code><%= channelDetails.internalRef %></code>
+          </div>
+        </div>
+        <p class="doc-meta" style="margin: 6px 0 0;"><%= t('pay.qrAutoPayNote') %></p>
+      </article>
+
+      <article class="payment-channel-card" data-channel-method="Virtual Account Simulasi">
+        <h2 class="payment-channel-title"><%= t('pay.vaPanelTitle') %></h2>
+        <p class="doc-meta"><strong><%= t('pay.vaBankName') %>:</strong> <%= t('pay.vaBankValue') %></p>
+        <p class="doc-meta"><strong><%= t('pay.amountLabel') %>:</strong> Rp <%= permohonan.biaya.toLocaleString('id-ID') %></p>
+        <div class="doc-meta" style="margin-bottom: 4px;"><strong><%= t('pay.vaNumber') %>:</strong></div>
+        <div class="copy-row">
+          <span class="copy-code" id="va-account-number"><%= channelDetails.vaNumber %></span>
+          <button
+            class="btn-copy"
+            type="button"
+            data-copy-target="va-account-number"
+            data-msg-copied="<%= t('pay.copied') %>"
+            data-msg-copy-err="<%= t('pay.copyError') %>"
+          ><%= t('pay.copyNumber') %></button>
+        </div>
+        <p class="doc-meta" style="margin-bottom: 0;"><%= t('pay.vaSteps') %></p>
+      </article>
+
+      <article class="payment-channel-card" data-channel-method="Transfer Bank Simulasi">
+        <h2 class="payment-channel-title"><%= t('pay.tfPanelTitle') %></h2>
+        <p class="doc-meta"><strong><%= t('pay.tfBankName') %>:</strong> <%= t('pay.tfBankValue') %></p>
+        <p class="doc-meta"><strong><%= t('pay.tfAccountHolder') %>:</strong> <%= t('pay.tfAccountHolderValue') %></p>
+        <p class="doc-meta"><strong><%= t('pay.amountLabel') %>:</strong> Rp <%= permohonan.biaya.toLocaleString('id-ID') %></p>
+        <div class="doc-meta" style="margin-bottom: 4px;"><strong><%= t('pay.tfAccountNumber') %>:</strong></div>
+        <div class="copy-row">
+          <span class="copy-code" id="tf-account-number"><%= channelDetails.tfAccountNumber %></span>
+          <button
+            class="btn-copy"
+            type="button"
+            data-copy-target="tf-account-number"
+            data-msg-copied="<%= t('pay.copied') %>"
+            data-msg-copy-err="<%= t('pay.copyError') %>"
+          ><%= t('pay.copyNumber') %></button>
+        </div>
+        <p class="doc-meta" style="margin-bottom: 0;"><%= t('pay.tfSteps') %></p>
+      </article>
+    </div>
+
+    <form action="/pengajuan/<%= permohonan.idPermohonan %>/pembayaran" method="POST" style="margin-top: 16px;">
+      <div class="grid-2">
+        <div class="field">
+          <label for="metode"><%= t('pay.chooseMethod') %> <span class="req">*</span></label>
+          <select class="input-control" id="metode" name="metode" required>
+            <option value=""><%= t('pay.chooseMethodPlaceholder') %></option>
+            <% for (const m of metodeTersedia) { %>
+              <%
+                const methodLabel =
+                  m === 'Virtual Account Simulasi'
+                    ? t('pay.methodVa')
+                    : m === 'QRIS Simulasi'
+                      ? t('pay.methodQr')
+                      : t('pay.methodTransfer');
+              %>
+              <option value="<%= m %>" <%= (pembayaran && pembayaran.metode === m) ? 'selected' : '' %>><%= methodLabel %></option>
+            <% } %>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="simulasi_hasil"><%= t('pay.scenarioLabel') %> <span class="req">*</span></label>
+          <select class="input-control" id="simulasi_hasil" name="simulasi_hasil" required>
+            <option value="berhasil"><%= t('pay.scenarioSuccess') %></option>
+            <option value="gagal"><%= t('pay.scenarioFail') %></option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" type="submit"><%= t('pay.processBtn') %></button>
+        <button
+          class="btn-secondary"
+          type="button"
+          data-check-payment-status
+          data-status-url="/pengajuan/<%= permohonan.idPermohonan %>/pembayaran/status"
+          data-msg-status-error="<%= t('pay.statusCheckError') %>"
+        ><%= t('pay.checkStatusBtn') %></button>
+        <a class="btn-secondary" href="/pengajuan/<%= permohonan.idPermohonan %>"><%= t('pay.backToDetailBtn') %></a>
+      </div>
+    </form>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>

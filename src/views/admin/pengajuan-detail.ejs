@@ -1,0 +1,158 @@
+<%- include('../partials/header', { judul: typeof judul !== 'undefined' ? judul : t('admin.appDetailTitle') }) %>
+
+<section class="card-frame extra-wide">
+  <h1 class="screen-title"><%= t('admin.appDetailTitle') %>: <%= detail.permohonan.nomorPermohonan %></h1>
+  <p class="screen-sub">
+    <%= t('table.status') %>: <span class="badge-status <%= badgeClass(detail.permohonan.status) %>"><%= tStatus(detail.permohonan.status) %></span>
+    | <%= t('table.applicantName') %>: <strong><%= detail.permohonan.namaSesuaiPaspor %></strong> (<%= detail.permohonan.emailPemohon %>)
+  </p>
+
+
+  <div class="actions" style="margin-bottom: 16px;">
+    <a class="btn-secondary" href="/admin/pemohon/<%= detail.permohonan.idPemohon %>"><%= t('admin.openApplicantDetail') %></a>
+    <a class="btn-secondary" href="/admin/pengajuan"><%= t('admin.backToApps') %></a>
+    <% if (detail.visa) { %>
+      <a class="btn-primary" href="/evisa/<%= detail.permohonan.idPermohonan %>/pdf"><%= t('evisa.downloadPdfBtn') %></a>
+    <% } %>
+  </div>
+
+  <div class="section-block">
+    <h2 class="section-heading"><%= t('detail.applicantSection') %></h2>
+    <div class="kv-grid">
+      <div class="kv-label"><%= t('detail.appNumber') %></div>
+      <div class="kv-value"><strong><%= detail.permohonan.nomorPermohonan %></strong></div>
+
+      <div class="kv-label"><%= t('detail.visaType') %></div>
+      <div class="kv-value"><%= tVisa(detail.permohonan.kodeJenis, detail.permohonan.namaJenis) %> (<%= detail.permohonan.kodeJenis %>)</div>
+
+      <div class="kv-label"><%= t('detail.passportFullName') %></div>
+      <div class="kv-value"><%= detail.permohonan.namaSesuaiPaspor %></div>
+
+      <div class="kv-label"><%= t('detail.passportNo') %></div>
+      <div class="kv-value"><%= detail.permohonan.noPaspor %></div>
+
+      <div class="kv-label"><%= t('detail.nationality') %></div>
+      <div class="kv-value"><%= tCountry(detail.permohonan.kewarganegaraan) %></div>
+
+      <div class="kv-label"><%= t('detail.birthDate') %></div>
+      <div class="kv-value"><%= detail.permohonan.tglLahir %></div>
+
+      <div class="kv-label"><%= t('detail.passportExpiry') %></div>
+      <div class="kv-value"><%= detail.permohonan.tglBerlakuPaspor %></div>
+
+      <div class="kv-label"><%= t('detail.arrivalDate') %></div>
+      <div class="kv-value"><%= detail.permohonan.tglKedatangan %></div>
+
+      <div class="kv-label"><%= t('detail.purpose') %></div>
+      <div class="kv-value"><%= detail.permohonan.tujuan %></div>
+
+      <div class="kv-label"><%= t('detail.stayAddress') %></div>
+      <div class="kv-value"><%= detail.permohonan.alamatTinggal %></div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <h2 class="section-heading"><%= t('detail.paymentSection') %></h2>
+    <% if (!detail.pembayaran) { %>
+      <div class="empty-state"><%= t('detail.noPaymentYet') %></div>
+    <% } else { %>
+      <div class="kv-grid">
+        <div class="kv-label"><%= t('detail.receiptNumber') %></div>
+        <div class="kv-value"><strong><%= detail.pembayaran.nomorBukti %></strong></div>
+        <div class="kv-label"><%= t('detail.paymentMethod') %></div>
+        <div class="kv-value"><%= tPayMethod(detail.pembayaran.metode) %></div>
+        <div class="kv-label"><%= t('detail.amount') %></div>
+        <div class="kv-value">Rp <%= detail.pembayaran.jumlah.toLocaleString('id-ID') %></div>
+        <div class="kv-label"><%= t('detail.paymentStatus') %></div>
+        <div class="kv-value"><span class="badge-status <%= badgeClass(detail.pembayaran.statusBayar) %>"><%= tStatus(detail.pembayaran.statusBayar) %></span></div>
+      </div>
+    <% } %>
+  </div>
+
+  <div class="section-block">
+    <h2 class="section-heading"><%= t('detail.docsSection') %></h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th><%= t('detail.reqCol') %></th>
+            <th><%= t('detail.fileCol') %></th>
+            <th><%= t('detail.docStatusCol') %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% for (const item of detail.checklistDokumen) { %>
+            <tr>
+              <td><%= tDoc(item.syarat.kodeDokumen, item.syarat.namaDokumen) %></td>
+              <td>
+                <% if (item.berkas) { %>
+                  <a href="/berkas/<%= item.berkas.idBerkas %>" target="_blank" rel="noopener"><%= item.berkas.namaFile %></a>
+                <% } else { %>
+                  <em><%= t('detail.emptyFile') %></em>
+                <% } %>
+              </td>
+              <td>
+                <% if (item.berkas) { %>
+                  <span class="badge-status <%= badgeClass(item.berkas.statusBerkas) %>"><%= tStatus(item.berkas.statusBerkas) %></span>
+                <% } else { %>
+                  <span class="badge-status badge-draf"><%= t('docs.notUploaded') %></span>
+                <% } %>
+              </td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <h2 class="section-heading"><%= t('officer.historyTitle') %></h2>
+    <% if (!detail.riwayatVerifikasi || detail.riwayatVerifikasi.length === 0) { %>
+      <div class="empty-state"><%= t('officer.noHistory') %></div>
+    <% } else { %>
+      <% for (const v of detail.riwayatVerifikasi) { %>
+        <article class="msg-card">
+          <div class="msg-head">
+            <strong><%= tStatus(v.hasil) %></strong>
+            <span class="msg-tag"><%= v.tglVerifikasi.slice(0, 19).replace('T', ' ') %></span>
+          </div>
+          <p class="msg-body" style="margin: 0;">
+            <%= t('detail.officerLabel') %> <%= v.namaPetugas %> (<%= t('detail.nipLabel') %> <%= v.nipPetugas %>)<br />
+            <%= t('detail.noteLabel') %> <%= v.catatan || t('detail.noExtraNote') %>
+          </p>
+        </article>
+      <% } %>
+    <% } %>
+  </div>
+
+  <% if (detail.visa) { %>
+    <div class="section-block">
+      <h2 class="section-heading"><%= t('admin.evisaSection') %></h2>
+      <div class="evisa-layout">
+        <div class="kv-grid" style="margin-top: 0;">
+          <div class="kv-label"><%= t('evisa.number') %></div>
+          <div class="kv-value"><strong><%= detail.visa.nomorVisa %></strong></div>
+
+          <div class="kv-label"><%= t('evisa.issueDate') %></div>
+          <div class="kv-value"><%= detail.visa.tglTerbit.slice(0, 10) %></div>
+
+          <div class="kv-label"><%= t('evisa.validUntil') %></div>
+          <div class="kv-value"><%= detail.visa.masaBerlaku.slice(0, 10) %></div>
+
+          <div class="kv-label"><%= t('evisa.qrCode') %></div>
+          <div class="kv-value"><code><%= detail.visa.kodeQr %></code></div>
+        </div>
+        <% if (qrSvg) { %>
+          <aside class="evisa-qr-box">
+            <%- qrSvg %>
+            <% if (urlVerifikasi) { %>
+              <a href="<%= urlVerifikasi %>"><%= t('evisa.verifyLink') %></a>
+            <% } %>
+          </aside>
+        <% } %>
+      </div>
+    </div>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>
